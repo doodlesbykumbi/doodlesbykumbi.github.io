@@ -55,6 +55,7 @@
       <p class="lead">Which tools help it see what the job needs, and what do they cost?</p>
     </div>
     <img class="hero-art" src="agent-harness.jpg" alt="A model inside its harness, with a stack of context on one side and four tools on the other, joined in a loop">
+    <img class="gopher" src="gophers/hello.svg" alt="">
   </div>
   <footer>Kumbirai Tanekha <span>London Gophers · 16 December 2026</span></footer>
   <aside class="notes">A coding agent only knows what it can see. Tonight: which tools help it see what the job needs, and what they cost.</aside>
@@ -63,7 +64,7 @@
 <section id="why" data-timing="32">
   <header><p class="eyebrow">London Gophers / Why this talk</p><h2>Why I care: capable agents are expensive</h2></header>
   <div class="stage why">
-    <p class="premise"><svg class="ico"><use href="#coin"/></svg><span>No agent today does everything well for next to nothing. They’ll get better and cheaper. Until then, we have to choose.</span></p>
+    <p class="premise"><img class="gopher" src="gophers/money.svg" alt=""><span>No agent today does everything well for next to nothing. They’ll get better and cheaper. Until then, we have to choose.</span></p>
     <svg class="diagram fork" viewBox="0 0 1284 48" aria-hidden="true">
       <path class="bracket" d="M642 0V14M316 14H968"/>
       <path class="wire" d="M316 14V34"/>
@@ -98,7 +99,7 @@
   <aside class="notes">Here’s the plan: how we work with code, what an agent is, and what we care about. Then a real Go project, the simple approach and ways to improve it. Then how we measured, what we found, and what’s next.</aside>
 </section>
 
-<section id="two-jobs" data-timing="34">
+<section id="two-jobs" data-timing="32">
   <header><p class="eyebrow">01 / How we work with code</p><h2>Most coding work comes down to two jobs</h2></header>
   <div class="stage jobs">
     <svg class="diagram" viewBox="0 0 1284 214" role="img" aria-labelledby="jobs-title">
@@ -127,7 +128,7 @@
     </div>
   </div>
   <footer>We ask for the goal. The work is many small loops.</footer>
-  <aside class="notes">Most work on existing code is two jobs. Understand it: find where it lives and how it works. Then build on it, a little at a time: change something, then check it. Say someone reports, “I exported fifty customers but got twenty.” We find the query, see it fetches one page of twenty, fetch every page, and check for fifty. [Advance] A bigger goal, like choosing how many to export, is many of these loops. And that’s how we usually ask: we give the goal, and the steps get worked out along the way.</aside>
+  <aside class="notes">Most work on existing code is two jobs. Understand it: find where it lives and how it works. Then build on it, a little at a time: change something, then check it. Say someone reports, “I exported fifty customers but got twenty.” We find the query: it fetches one page of twenty. Fetch every page, and check for fifty. [Advance] A bigger goal, like choosing how many to export, is many loops. We usually just ask for the goal, and the steps get worked out along the way.</aside>
 </section>
 
 <section id="model" data-timing="18">
@@ -154,7 +155,7 @@
   <aside class="notes">Could an agent do those loops for us? Start with the model. It’s trained on huge amounts of text and code, and it predicts what comes next, one token at a time: a word or part of a word. On its own, it can’t open your files.</aside>
 </section>
 
-<section id="agent" data-timing="48">
+<section id="agent" data-timing="44">
   <header><p class="eyebrow">02 / What an agent is</p><h2>What is an agent? What is a harness?</h2></header>
   <div class="stage agent">
     <div class="defs">
@@ -216,7 +217,7 @@
     </svg>
   </div>
   <footer>Claude Code, Cursor and Codex are all harnesses.</footer>
-  <aside class="notes">So what is an agent? A model in a loop, with tools and memory. And a harness? The program that runs the loop. It builds the context: instructions, the list of tools, notes from memory, and your request. [Advance] The model can answer, or ask for a tool. Tools are its hands. Some only look, like grep. Others have side effects: they edit files or run code. Here it asks to search for “limit”. [Advance] The result goes into the context, and the model is asked again. Each trip round is a turn. [Advance] When it has enough, it answers, and you check it. Memory carries notes from one session to the next. Notice where all the context comes from: tools and memory.</aside>
+  <aside class="notes">What is an agent? A model in a loop, with tools and memory. And a harness? The program that runs the loop. It builds the context: instructions, the tools, your request and notes from memory. [Advance] The model can answer, or ask for a tool. Tools are its hands. Some only look, like grep. Others have side effects: they edit files or run code. Here it asks to search for “limit”. [Advance] The result goes into the context, and the model is asked again. Each trip round is a turn. [Advance] When it has enough, it answers, and you check it. Memory carries notes from one session to the next. Notice where all the context comes from: tools and memory.</aside>
 </section>
 
 <section id="scoreboard" data-timing="28">
@@ -235,7 +236,7 @@
   <aside class="notes">How do we judge the work? First: is it right, with nothing missing and nothing wrong? Second: how long until we have a right answer, including retries and review? A fast wrong answer isn’t fast. Then tokens, which is what you pay for. Every turn resends the whole conversation, so long sessions add up, though caching helps. And steps: turns and tool calls. Those two explain where the time and money went.</aside>
 </section>
 
-<section id="spire" data-timing="28">
+<section id="spire" data-timing="26">
   <header><p class="eyebrow">04 / Our example: SPIRE</p><h2>SPIRE: a large, real Go project</h2></header>
   <div class="stage spire">
     <div class="intro">
@@ -283,7 +284,7 @@
   <aside class="notes">Here’s a real request. One operator found five thousand records expiring every hour, while cleanup removed about a thousand. The limit was fixed in the code. The ask fits in one line: let operators choose it. It’s the export limit again. That’s how we usually prompt: one high-level goal, and the agent breaks it into steps. How does a setting reach the cleanup job? Which types implement the storage interface? Which tests and docs change? Thirteen files in all.</aside>
 </section>
 
-<section id="naive" data-timing="38">
+<section id="naive" data-timing="36">
   <header><p class="eyebrow">05 / The simple approach</p><h2>The simple approach: clone it and search</h2></header>
   <div class="stage naive">
     <div class="ask-bar"><p class="tag">Step 2 of that change</p><strong>Which types implement the <code>DataStore</code> interface?</strong><span>49 methods</span></div>
@@ -300,7 +301,7 @@
     <p class="suite fragment" data-fragment-index="0">All 13 SPIRE questions: <b>21 of 26</b> runs exactly right, about <b>18¢</b> and <b>a minute</b> per run.</p>
   </div>
   <footer>Claude Code with its usual tools · Claude Haiku 4.5 · each tick is one tool call</footer>
-  <aside class="notes">Take step two. The storage interface, DataStore, has forty-nine methods. Change one, and you need every type that implements it. So we asked Claude Code, with its usual tools: which types implement DataStore? Each tick is one tool call. It searched for a method name, read files, then wrote shell loops checking every method, type by type. Two minutes and twenty-eight cents to find all six. The second run took five and a half minutes and missed one. [Advance] Across thirteen questions like this, it was exactly right twenty-one times out of twenty-six. It usually gets there, slowly.</aside>
+  <aside class="notes">Take step two. The storage interface, DataStore, has forty-nine methods. Change one, and you need every type that implements it. We asked Claude Code, with its usual tools: which types implement DataStore? Each tick is one tool call. It searched for a method name, read files, then wrote shell loops checking every method, type by type. Two minutes and twenty-eight cents to find all six. The second run took five and a half minutes and missed one. [Advance] Across thirteen questions like this, it was exactly right twenty-one times out of twenty-six. It usually gets there, slowly.</aside>
 </section>
 
 <section id="index" data-timing="20">
@@ -308,7 +309,7 @@
   <div class="stage index">
     <div class="lookups">
       <div class="tile scan"><p class="tag">Without an index</p>
-        <div class="page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg class="ico"><use href="#search"/></svg></div>
+        <div class="page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><img class="gopher" src="gophers/search.svg" alt=""></div>
         <p>Read every row, page or file.</p>
       </div>
       <div class="tile teal jump"><p class="tag">With an index</p>
@@ -329,30 +330,34 @@
   <aside class="notes">How do we do better? When the same kind of question keeps coming up, we build an index. A database index jumps straight to a row. A book’s index takes you to the page. A code index takes you from a function to everywhere it’s used. Do the work once, reuse it.</aside>
 </section>
 
-<section id="sourcegraph" data-timing="28">
-  <header><p class="eyebrow">06 / Ways to improve it</p><h2>Why Sourcegraph is so powerful</h2></header>
+<section id="sourcegraph" data-timing="32">
+  <header><p class="eyebrow">06 / Ways to improve it</p><h2>Sourcegraph solves a hard problem</h2></header>
   <div class="stage sourcegraph">
     <div class="sg-panel">
       <img src="sourcegraph-wordmark.svg" alt="Sourcegraph">
       <div class="sg-flow">
-        <div class="sg-col"><span>Repository</span><span>Repository</span><span>Repository</span><span>Repository</span></div>
+        <div class="sg-col"><span>Go</span><span>Java</span><span>TypeScript</span><span>Python</span></div>
         <svg class="ico dir"><use href="#arrow"/></svg>
         <div class="sg-hub"><svg class="ico"><use href="#stack"/></svg><b>One shared index</b></div>
         <svg class="ico dir"><use href="#arrow"/></svg>
         <div class="sg-col"><span><svg class="ico"><use href="#user"/></svg>People</span><span><svg class="ico"><use href="#terminal"/></svg>CI jobs</span><span><svg class="ico"><use href="#chip"/></svg>Agents</span></div>
       </div>
+      <p class="sg-hosts">Repositories on GitHub, GitLab, Bitbucket, Perforce and more</p>
     </div>
     <div class="sg-lists">
-      <div><p class="tag">Why it’s powerful</p>
-        <ul class="ticks-list"><li>One index of all your code</li><li>Search every repository in moments</li><li>Jump to definitions and references</li><li>Work done once, reused by everyone</li></ul>
+      <div><p class="tag">Why it’s hard</p>
+        <div class="hard">
+          <p><svg class="ico"><use href="#folders"/></svg><b>Heterogeneous codebases</b><span>Many repositories, languages and code hosts</span></p>
+          <p><svg class="ico"><use href="#search"/></svg><b>Search at scale</b><span>Text, patterns and history, across all of it</span></p>
+          <p><svg class="ico"><use href="#book"/></svg><b>Semantic search</b><span>Ask in plain English, get answers with sources</span></p>
+          <p><svg class="ico"><use href="#branch"/></svg><b>Language intelligence</b><span>Definitions and references across repositories</span></p>
+        </div>
       </div>
-      <div><p class="tag warm-tag">What it costs</p>
-        <ul class="ticks-list warm"><li>A licence for private code</li><li>Hosting and indexing</li><li>Can’t see edits you haven’t pushed</li></ul>
-      </div>
+      <div class="sg-costs"><p class="tag warm-tag">What it costs</p><p>A licence, hosting and indexing. It can’t see edits you haven’t pushed.</p></div>
     </div>
   </div>
   <footer>We didn’t test Sourcegraph in these experiments.</footer>
-  <aside class="notes">Sourcegraph takes that idea to a whole organisation. It indexes all your repositories in one place. You can search everything in moments and jump to definitions and references. People, CI jobs and agents all reuse the same work, which pays off because code is read far more often than it changes. The costs: a licence for private code, hosting and indexing, and it can’t see edits you haven’t pushed. We didn’t test it here.</aside>
+  <aside class="notes">Sourcegraph takes that idea to a whole organisation, and that’s a hard problem. Big companies have thousands of repositories, in many languages, on different code hosts. Sourcegraph searches all of it: text, patterns and history. Semantic search lets you ask in plain English and get answers with sources. Language intelligence gives you definitions and references across repositories, from a precise index for each language. The costs: a licence, hosting and indexing, and it can’t see edits you haven’t pushed.</aside>
 </section>
 
 <section id="prototype" data-timing="24">
@@ -372,12 +377,13 @@
       <div class="tile teal"><p class="tag">What I didn’t know: the impact</p><h3>Would the agent use it?</h3><p>Would it find the right code sooner, or at all?</p></div>
     </div>
     <p class="lesson">Cool in theory. <b>But was it worth it?</b> I had no way to tell.</p>
+    <img class="gopher" src="gophers/build.svg" alt="">
   </div>
   <footer>Search by meaning finds where to start. It can’t promise a complete list.</footer>
   <aside class="notes">So I tried a poor man’s version. I split SPIRE into eight thousand pieces and turned each into an embedding: numbers that capture meaning. Search by meaning is good for finding where to start, but it can’t promise a complete list. It seemed cool in theory. I knew exactly what it cost. I had no idea what it was worth.</aside>
 </section>
 
-<section id="why-measure" data-timing="30">
+<section id="why-measure" data-timing="28">
   <header><p class="eyebrow">07 / Why and how we measure</p><h2>Why run experiments?</h2></header>
   <div class="stage measure">
     <svg class="diagram ring" viewBox="0 0 570 460" role="img" aria-labelledby="ring-title">
@@ -406,13 +412,49 @@
   <aside class="notes">So I started designing experiments. Adding a tool doesn’t mean the agent uses it, or that it helps. [Advance] It might help. [Advance] It might get used and not pay off. [Advance] Or it might slow other work down. An experiment changes one thing, keeps the rest the same, and measures what we care about. That shows the impact, not just the cost. It’s hard to do well, but it made me focus on one small piece.</aside>
 </section>
 
-<section id="language-server" data-timing="30">
-  <header><p class="eyebrow">07 / Why and how we measure</p><h2>Your editor already understands Go</h2></header>
-  <div class="stage lsp">
-    <div class="lsp-top">
-      <div class="editor"><p class="editor-label">Your editor · datastore.go</p><pre><code>type <mark>DataStore</mark> interface { … }</code></pre><p>Right-click → Go to Implementations</p></div>
-      <div class="lsp-arrows"><p>file and position</p><svg class="ico dir"><use href="#arrow"/></svg><svg class="ico dir back"><use href="#arrow"/></svg><p>files and lines</p></div>
-      <div class="tile teal"><p class="tag">Language server</p><h3><code>gopls</code></h3><p>Knows Go’s rules, like embedding.</p></div>
+<section id="gopls" data-timing="24">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>What gopls does in your editor</h2></header>
+  <div class="stage gopls">
+    <div class="gopls-card">
+      <p class="tag">Go’s language server</p>
+      <h3><code>gopls</code></h3>
+      <ul>
+        <li><svg class="ico"><use href="#folders"/></svg>Loads your packages</li>
+        <li><svg class="ico"><use href="#check"/></svg>Type-checks them with Go’s own type checker</li>
+        <li><svg class="ico"><use href="#db"/></svg>Keeps indexes of references and method sets</li>
+        <li><svg class="ico"><use href="#loop"/></svg>Updates as you type, before you save</li>
+      </ul>
+      <img class="gopher" src="gophers/laptop.svg" alt="">
+    </div>
+    <div class="requests">
+      <p class="key">Each editor feature is a request. <b>Highlighted:</b> what our tools ask.</p>
+      <p class="ours"><span>Hover</span><code>textDocument/hover</code></p>
+      <p><span>Go to Definition</span><code>textDocument/definition</code></p>
+      <p class="ours"><span>Find All References</span><code>textDocument/references</code></p>
+      <p class="ours"><span>Go to Implementations</span><code>textDocument/implementation</code></p>
+      <p class="ours"><span>Show Call Hierarchy</span><code>callHierarchy/incomingCalls</code></p>
+      <p class="ours"><span>Go to Symbol in Workspace</span><code>workspace/symbol</code></p>
+      <p><span>Rename Symbol</span><code>textDocument/rename</code></p>
+      <p><span>Autocomplete</span><code>textDocument/completion</code></p>
+      <p><span>Errors as you type</span><code>textDocument/publishDiagnostics</code></p>
+    </div>
+  </div>
+  <footer>Most requests send a file and a cursor position. Editors talk to language servers over LSP.</footer>
+  <aside class="notes">The piece I picked: type questions, like step two. Your editor already answers those by asking gopls, Go’s official language server. gopls loads your packages, type-checks them, and keeps indexes of references and method sets, updated as you type. Each editor feature is a request: hover, definition, references, implementations, call hierarchy. The highlighted ones are what our tools ask.</aside>
+</section>
+
+<section id="our-tools" data-timing="24">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>Our tools ask gopls by name</h2></header>
+  <div class="stage our-tools">
+    <div class="servers">
+      <div class="tile"><p class="tag muted-tag">Official gopls MCP server · v0.25.0</p><h3>8 tools</h3>
+        <p>search, symbol references, diagnostics, package API, file context, rename, vulncheck, workspace</p>
+        <p class="status missing"><svg class="ico"><use href="#cross"/></svg>None find implementations or callers</p>
+      </div>
+      <div class="tile teal"><p class="tag">Our Go tools</p><h3>6 lookups, by name</h3>
+        <p>implementations, callers, callees, definition, references, find symbol</p>
+        <p class="status"><svg class="ico"><use href="#check"/></svg>Including implementations and callers</p>
+      </div>
     </div>
     <div class="lsp-bottom">
       <div class="editor"><p class="editor-label">pkg/server/bundle/datastore/wrapper.go</p><pre><code>type datastoreWrapper struct {
@@ -424,8 +466,8 @@
       </div>
     </div>
   </div>
-  <footer>We connected it with MCP, a standard way to plug tools into an agent.</footer>
-  <aside class="notes">The piece I picked: type questions, like step two. For those, you need Go’s type checker, and your editor already has one. Right-click an interface, choose “Go to Implementations”, and your editor asks a language server: a program that understands your code. For Go, that’s gopls. It knows Go’s rules, like embedding: this wrapper gets its methods from a field, so a text search misses it. An agent only has a name, so we wrote small tools that find the position and ask gopls.</aside>
+  <footer>Both servers plug into the agent with MCP, a standard way to connect tools.</footer>
+  <aside class="notes">But an agent doesn’t have a cursor. It only has a name. The official gopls MCP server, version 0.25, had eight tools, but none for implementations or callers. So we wrote six small lookups that take a name, find its position, and ask gopls. Like this wrapper: it gets DataStore’s methods by embedding, so a text search misses it. gopls doesn’t.</aside>
 </section>
 
 <section id="experiment" data-timing="32">
@@ -484,7 +526,7 @@
   <aside class="notes">First, the DataStore question again. Same agent, same model. The only change: our Go tools are on the menu, and we didn’t say to use them. [Advance] In the first run, its very first move was to ask gopls for the implementations. Then it opened each file to check. Twenty-five calls instead of sixty-one, under a minute, five cents, and all six found both times. One caveat: our question did mention embedded types.</aside>
 </section>
 
-<section id="thirteen" data-timing="42">
+<section id="thirteen" data-timing="40">
   <header><p class="eyebrow">08 / What we found</p><h2>What happened across all 13 questions</h2></header>
   <div class="stage thirteen">
     <p class="key">Each cell: typical time per run, then how many runs were exactly right</p>
@@ -529,10 +571,10 @@
     </div>
   </div>
   <footer>gopls MCP server v0.25.0, which had no way to find implementations.</footer>
-  <aside class="notes">Tools aren’t free. Every tool’s description is sent on every turn; ours added about seven hundred tokens each time. The official gopls server is the one that got used but didn’t pay off: used in most runs, same score, same bill. That version had no way to find implementations. And someone has to maintain every tool. Still to test: gopls from the shell with a one-line hint, making the change and passing the tests, a shared index like Sourcegraph, and more tasks and repositories.</aside>
+  <aside class="notes">Tools aren’t free. Every tool’s description is sent on every turn; ours added about seven hundred tokens each time. The official gopls server is the one that got used but didn’t pay off: used in most runs, same score, same bill. And someone has to maintain every tool. Still to test: gopls from the shell with a one-line hint, making the change and passing the tests, a shared index like Sourcegraph, and more tasks and repositories.</aside>
 </section>
 
-<section id="next" data-timing="56">
+<section id="next" data-timing="48">
   <header><p class="eyebrow">09 / What’s next</p><h2>Next: learning from my own agent traces</h2></header>
   <div class="stage next">
     <svg class="diagram cycle" viewBox="0 0 700 470" role="img" aria-labelledby="cycle-title">
@@ -574,8 +616,8 @@
       <a class="slides-link" href="https://doodlesbykumbi.github.io/right-tool/"><img src="qr.svg" alt="QR code for the slides at doodlesbykumbi.github.io/right-tool"><span><b>Slides and notes</b>doodlesbykumbi.github.io/right-tool</span></a>
     </div>
   </div>
-  <footer>Kumbirai Tanekha <span>Thank you</span></footer>
-  <aside class="notes">So what’s next? I use agents across lots of projects. [Advance] Every session leaves a trace: what I asked, which tools the agent used, what I corrected, and what finally passed review. That’s a treasure trove of experimental data. [Advance] I’m instrumenting those traces to see which tools pay off and which corrections keep coming back. [Advance] Then I build the tools they point to, and measure again. I still think indexes are useful, but the data should decide what to index. One day agents may build their own, temporary or shared. And it’s about sovereignty: the traces stay mine, the tools are mine, and if good tools let a smaller model do good work, I get to choose the model, even one I run myself. A coding agent only knows what it can see, so give it the right tool for the job. [Look up.] Which correction have you made twice this week? [10:00 · Stop. Leave this slide up for questions: the QR code opens the slides. For Q&amp;A: private details are removed from traces before any analysis.]</aside>
+  <footer>Kumbirai Tanekha · Thank you <span class="credit">Gophers by Maria Letta (CC0), after the Go gopher by Renée French (CC BY 4.0)</span></footer>
+  <aside class="notes">What’s next? I use agents across lots of projects. [Advance] Every session leaves a trace: what I asked, which tools the agent used, what I corrected, and what passed review. That’s a treasure trove of experimental data. [Advance] I’m instrumenting those traces to see which tools pay off and which corrections keep coming back. [Advance] Then I build the tools they point to, and measure again. Indexes are useful, but the data should decide what to index. And it’s about sovereignty: my traces, my tools, and if good tools let a smaller model do good work, I get to choose the model, even one I run myself. A coding agent only knows what it can see, so give it the right tool for the job. [Look up.] Which correction have you made twice this week? [10:00 · Stop. Leave this slide up for questions: the QR code opens the slides. For Q&amp;A: private details are removed from traces before any analysis.]</aside>
 </section>
 
 </div></div>
