@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Right Tool for the Job — London Gophers</title>
+  <meta name="description" content="A coding agent only knows what it can see. Which tools help it see what the job needs, and what do they cost? A London Gophers lightning talk by Kumbirai Tanekha.">
+  <meta property="og:title" content="The Right Tool for the Job">
+  <meta property="og:description" content="A coding agent only knows what it can see. Which tools help it see what the job needs, and what do they cost? London Gophers, 16 December 2026.">
+  <meta property="og:url" content="https://doodlesbykumbi.github.io/right-tool/">
+  <meta property="og:image" content="https://doodlesbykumbi.github.io/right-tool/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@doodlesbykumbi">
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 48 32"><path d="M3 16h39m-12-11 12 11-12 11"/></symbol>
+  <symbol id="search" viewBox="0 0 48 48"><circle cx="20" cy="20" r="13"/><path d="m30 30 12 12"/></symbol>
+  <symbol id="edit" viewBox="0 0 48 48"><path d="m8 31-2 11 11-2 25-25-9-9ZM27 12l9 9M6 42h35"/></symbol>
+  <symbol id="branch" viewBox="0 0 48 48"><circle cx="12" cy="8" r="4"/><circle cx="12" cy="40" r="4"/><circle cx="36" cy="12" r="4"/><path d="M12 12v24m0-7c0-11 24-4 24-13"/></symbol>
+  <symbol id="file" viewBox="0 0 48 48"><path d="M11 5h16l10 10v28H11zm16 0v11h10M17 25h14m-14 8h14"/></symbol>
+  <symbol id="check" viewBox="0 0 48 48"><path d="m8 24 11 11L40 13"/></symbol>
+  <symbol id="cross" viewBox="0 0 48 48"><path d="m13 13 22 22m0-22L13 35"/></symbol>
+  <symbol id="clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 13v12l7 4"/></symbol>
+  <symbol id="stack" viewBox="0 0 48 48"><path d="m4 15 20-9 20 9-20 9Zm0 10 20 9 20-9M4 35l20 9 20-9"/></symbol>
+  <symbol id="loop" viewBox="0 0 48 48"><path d="M40 19a17 17 0 0 0-30-6l-4 6m0-9v9h9m-7 10a17 17 0 0 0 30 6l4-6m0 9v-9h-9"/></symbol>
+  <symbol id="chip" viewBox="0 0 48 48"><rect x="11" y="11" width="26" height="26" rx="4"/><path d="M18 5v6m12-6v6M18 37v6m12-6v6M5 18h6m-6 12h6m26-12h6m-6 12h6"/><rect x="19" y="19" width="10" height="10" rx="2"/></symbol>
+  <symbol id="terminal" viewBox="0 0 48 48"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="m12 17 7 6-7 6m13 1h11"/></symbol>
+  <symbol id="flask" viewBox="0 0 48 48"><path d="M17 5h14m-11 0v15L8 38a3 3 0 0 0 3 5h26a3 3 0 0 0 3-5L28 20V5m-13 25h18"/></symbol>
+  <symbol id="flag" viewBox="0 0 48 48"><path d="M9 43V7m0 1c10-9 20 9 31 0v22c-11 9-21-9-31 0"/></symbol>
+  <symbol id="user" viewBox="0 0 48 48"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-10 8-15 16-15s14 5 16 15"/></symbol>
+  <symbol id="book" viewBox="0 0 48 48"><path d="M24 12c-5-4-12-5-18-4v29c6-1 13 0 18 4 5-4 12-5 18-4V8c-6-1-13 0-18 4Zm0 0v29"/></symbol>
+  <symbol id="db" viewBox="0 0 48 48"><ellipse cx="24" cy="10" rx="15" ry="5"/><path d="M9 10v28c0 3 7 5 15 5s15-2 15-5V10M9 24c0 3 7 5 15 5s15-2 15-5"/></symbol>
+  <symbol id="badge" viewBox="0 0 48 48"><rect x="8" y="7" width="32" height="37" rx="5"/><circle cx="24" cy="21" r="6"/><path d="M15 37c2-5 5-7 9-7s7 2 9 7M19 7V3h10v4"/></symbol>
+  <symbol id="coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M30 17c-2-2-10-3-11 1-1 5 12 3 11 9-1 4-9 4-12 1m6-16v4m0 16v4"/></symbol>
+  <symbol id="trace" viewBox="0 0 48 48"><path d="M4 30h8l5-14 7 22 6-16 4 8h10"/></symbol>
+  <symbol id="folders" viewBox="0 0 48 48"><path d="M5 13h12l4 5h22v22H5zm6-6h10l4 5"/></symbol>
+  <symbol id="plug" viewBox="0 0 48 48"><path d="M17 5v10m14-10v10M11 15h26v8a13 13 0 0 1-26 0zm13 21v8"/></symbol>
+  <symbol id="key" viewBox="0 0 48 48"><circle cx="15" cy="24" r="9"/><path d="M24 24h19m-5 0v7m-7-7v5"/></symbol>
+  <defs>
+    <marker id="tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l10 5-10 5 2-5z" fill="#006952"/></marker>
+    <marker id="warm-tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1l10 5-10 5 2-5z" fill="#a44b17"/></marker>
+  </defs>
+</svg>
+<div class="reveal"><div class="slides">
+
+<section id="start" data-timing="12">
+  <header><p class="eyebrow">London Gophers / 16 December 2026</p><h1>The Right Tool for the Job</h1></header>
+  <div class="stage hero">
+    <div class="hero-text">
+      <p class="hero-copy">A coding agent only knows <em>what it can see.</em></p>
+      <p class="lead">Which tools help it see what the job needs, and what do they cost?</p>
+    </div>
+    <img class="hero-art" src="agent-harness.jpg" alt="A model inside its harness, with a stack of context on one side and four tools on the other, joined in a loop">
+  </div>
+  <footer>Kumbirai Tanekha <span>London Gophers · 16 December 2026</span></footer>
+  <aside class="notes">A coding agent only knows what it can see. Tonight: which tools help it see what the job needs, and what they cost.</aside>
+</section>
+
+<section id="why" data-timing="32">
+  <header><p class="eyebrow">London Gophers / Why this talk</p><h2>Why I care: capable agents are expensive</h2></header>
+  <div class="stage why">
+    <p class="premise"><svg class="ico"><use href="#coin"/></svg><span>No agent today does everything well for next to nothing. They’ll get better and cheaper. Until then, we have to choose.</span></p>
+    <svg class="diagram fork" viewBox="0 0 1284 48" aria-hidden="true">
+      <path class="bracket" d="M642 0V14M316 14H968"/>
+      <path class="wire" d="M316 14V34"/>
+      <path class="wire warm" d="M968 14V34"/>
+    </svg>
+    <div class="branches">
+      <div class="tile teal"><p class="tag">If money is no object</p><h3>Use the biggest model</h3><p><svg class="ico"><use href="#clock"/></svg><span>It still searches your code one step at a time. You still wait.</span></p></div>
+      <div class="tile warm"><p class="tag warm-tag">If money matters</p><h3>Use a smaller model</h3><p><svg class="ico"><use href="#search"/></svg><span>It struggles even more without the right context.</span></p></div>
+    </div>
+    <p class="verdict fragment" data-fragment-index="0">Either way, it pays to find <b>the right tool for the job</b>.</p>
+  </div>
+  <footer>Agents can help with that too. They built the tools and ran the experiments in this talk.</footer>
+  <aside class="notes">Why do I care? No agent today does everything well for next to nothing. They’ll get better and cheaper, but until then, we choose. If money is no object, use the biggest model. It still searches your code one step at a time, so you still wait. If money matters, a smaller model struggles even more without the right context. [Advance] Either way, it pays to find the right tool for the job. And agents can help: they built the tools and ran the experiments in this talk.</aside>
+</section>
+
+<section id="roadmap" data-timing="14">
+  <header><p class="eyebrow">London Gophers / Today’s talk</p><h2>What we’ll cover</h2></header>
+  <div class="stage">
+    <ol class="roadmap-stops" role="list">
+      <li><a href="#/two-jobs"><span class="stop-number">01</span><svg class="ico"><use href="#loop"/></svg><strong>How we work with code</strong></a></li>
+      <li><a href="#/model"><span class="stop-number">02</span><svg class="ico"><use href="#chip"/></svg><strong>What an agent is</strong></a></li>
+      <li><a href="#/scoreboard"><span class="stop-number">03</span><svg class="ico"><use href="#check"/></svg><strong>What we care about</strong></a></li>
+      <li><a href="#/spire"><span class="stop-number">04</span><svg class="ico"><use href="#badge"/></svg><strong>Our example: SPIRE</strong></a></li>
+      <li><a href="#/naive"><span class="stop-number">05</span><svg class="ico"><use href="#search"/></svg><strong>The simple approach</strong></a></li>
+      <li><a href="#/index"><span class="stop-number">06</span><svg class="ico"><use href="#book"/></svg><strong>Ways to improve it</strong></a></li>
+      <li><a href="#/why-measure"><span class="stop-number">07</span><svg class="ico"><use href="#flask"/></svg><strong>Why and how we measure</strong></a></li>
+      <li><a href="#/same-question"><span class="stop-number">08</span><svg class="ico"><use href="#clock"/></svg><strong>What we found</strong></a></li>
+      <li><a href="#/next"><span class="stop-number">09</span><svg class="ico"><use href="#flag"/></svg><strong>What’s next</strong></a></li>
+    </ol>
+  </div>
+  <footer>Nine stops · ten minutes</footer>
+  <aside class="notes">Here’s the plan: how we work with code, what an agent is, and what we care about. Then a real Go project, the simple approach and ways to improve it. Then how we measured, what we found, and what’s next.</aside>
+</section>
+
+<section id="two-jobs" data-timing="34">
+  <header><p class="eyebrow">01 / How we work with code</p><h2>Most coding work comes down to two jobs</h2></header>
+  <div class="stage jobs">
+    <svg class="diagram" viewBox="0 0 1284 214" role="img" aria-labelledby="jobs-title">
+      <title id="jobs-title">Job one is to understand the code: find it, then understand it. Job two is to build on it: change a little, then check it. Then repeat.</title>
+      <text class="label" x="2" y="20">JOB 1 · UNDERSTAND THE CODE</text>
+      <path class="bracket" d="M2 38V31H618V38"/>
+      <text class="label orange" x="666" y="20">JOB 2 · BUILD ON IT, A LITTLE AT A TIME</text>
+      <path class="bracket warm" d="M666 38V31H1282V38"/>
+      <g text-anchor="middle">
+        <rect class="node" x="2" y="46" width="284" height="108" rx="16"/><use class="ico" href="#search" x="124" y="58" width="40" height="40"/><text class="question" x="144" y="136">Find it</text>
+        <rect class="node" x="334" y="46" width="284" height="108" rx="16"/><use class="ico" href="#branch" x="456" y="58" width="40" height="40"/><text class="question" x="476" y="136">Understand it</text>
+        <rect class="node" x="666" y="46" width="284" height="108" rx="16"/><use class="ico warm" href="#edit" x="788" y="58" width="40" height="40"/><text class="question" x="808" y="136">Change a little</text>
+        <rect class="node" x="998" y="46" width="284" height="108" rx="16"/><use class="ico warm" href="#check" x="1120" y="58" width="40" height="40"/><text class="question" x="1140" y="136">Check it</text>
+      </g>
+      <path class="wire" d="M293 100h30"/>
+      <path class="wire" d="M625 100h30"/>
+      <path class="wire warm" d="M957 100h30"/>
+      <path class="wire warm" d="M1140 158v20q0 16-16 16H160q-16 0-16-16v-14"/>
+      <rect class="paper" x="567" y="176" width="150" height="36"/><text class="caption orange" x="642" y="202" text-anchor="middle">and repeat</text>
+    </svg>
+    <div class="examples">
+      <div class="tile"><p class="tag">A bug: one loop</p><h3>“I exported 50 customers but got 20.”</h3><p>Find the query. It fetches one page of 20. Fetch every page, then check for 50.</p></div>
+      <div class="tile teal fragment" data-fragment-index="0"><p class="tag">A bigger goal: many loops</p><h3>“Let me choose how many to export.”</h3>
+        <div class="mini-loops"><span><svg class="ico"><use href="#loop"/></svg>Setting</span><span><svg class="ico"><use href="#loop"/></svg>Query</span><span><svg class="ico"><use href="#loop"/></svg>Tests</span><span><svg class="ico"><use href="#loop"/></svg>Docs</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>We ask for the goal. The work is many small loops.</footer>
+  <aside class="notes">Most work on existing code is two jobs. Understand it: find where it lives and how it works. Then build on it, a little at a time: change something, then check it. Say someone reports, “I exported fifty customers but got twenty.” We find the query, see it fetches one page of twenty, fetch every page, and check for fifty. [Advance] A bigger goal, like choosing how many to export, is many of these loops. And that’s how we usually ask: we give the goal, and the steps get worked out along the way.</aside>
+</section>
+
+<section id="model" data-timing="18">
+  <header><p class="eyebrow">02 / What an agent is</p><h2>What is a language model?</h2></header>
+  <div class="stage model">
+    <div class="predict">
+      <div class="tile"><p class="tag">Text so far</p><p class="said">“The export only returned …”</p></div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="chip-tile"><svg class="ico"><use href="#chip"/></svg><b>Model</b><span>predicts the next token</span></div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="tile odds"><p class="tag">Likely next tokens</p>
+        <div><code>20</code><i style="--w:100%"></i><span>55%</span></div>
+        <div><code>one</code><i style="--w:36%"></i><span>20%</span></div>
+        <div><code>the</code><i style="--w:22%"></i><span>12%</span></div>
+        <div><code>half</code><i style="--w:11%"></i><span>6%</span></div>
+      </div>
+    </div>
+    <div class="model-notes">
+      <div class="tile teal"><svg class="ico"><use href="#book"/></svg><p>Trained on huge amounts of text and code, it writes one token at a time.</p></div>
+      <div class="tile warm"><svg class="ico"><use href="#cross"/></svg><p>On its own, it can’t open your files or run your code.</p></div>
+    </div>
+  </div>
+  <footer>The probabilities are made up. A token is a word or part of a word.</footer>
+  <aside class="notes">Could an agent do those loops for us? Start with the model. It’s trained on huge amounts of text and code, and it predicts what comes next, one token at a time: a word or part of a word. On its own, it can’t open your files.</aside>
+</section>
+
+<section id="agent" data-timing="48">
+  <header><p class="eyebrow">02 / What an agent is</p><h2>What is an agent? What is a harness?</h2></header>
+  <div class="stage agent">
+    <div class="defs">
+      <p><b>Agent</b> A model in a loop, with tools and memory.</p>
+      <p><b>Harness</b> The program that runs the loop.</p>
+    </div>
+    <svg class="diagram" viewBox="0 0 1284 400" role="img" aria-labelledby="agent-title">
+      <title id="agent-title">You send a request. Inside the harness, the context holds instructions, the list of tools and your request, plus notes from memory. The model asks for a tool. Some tools only look, like grep or reading a file. Others have side effects, like editing a file or running tests. The harness runs the tool and adds the result to the context, then asks the model again. When the model has enough, it answers and you check it.</title>
+      <rect class="node" x="2" y="70" width="222" height="138" rx="16"/>
+      <use class="ico" href="#user" x="22" y="86" width="38" height="38"/>
+      <text class="label" x="70" y="113">YOU</text>
+      <text class="question" x="22" y="160">Why only</text>
+      <text class="question" x="22" y="194">20 rows?</text>
+      <rect class="envelope" x="292" y="2" width="990" height="336" rx="24"/>
+      <path class="wire" d="M232 139h88"/>
+      <text class="label" x="318" y="36">HARNESS</text>
+      <text class="label muted-label" x="330" y="66">CONTEXT</text>
+      <g class="fragment" data-fragment-index="1">
+        <rect class="layer new" x="330" y="76" width="260" height="38" rx="8"/><text class="caption orange" x="350" y="103">Result: limit = 20</text>
+      </g>
+      <rect class="layer" x="330" y="120" width="260" height="38" rx="8"/><text class="caption" x="350" y="147">Your request</text>
+      <rect class="layer" x="330" y="164" width="260" height="38" rx="8"/><text class="caption" x="350" y="191">List of tools</text>
+      <rect class="layer" x="330" y="208" width="260" height="38" rx="8"/><text class="caption" x="350" y="235">Instructions</text>
+      <rect class="memory" x="330" y="272" width="260" height="58" rx="10"/>
+      <use class="ico memory-ico" href="#db" x="344" y="283" width="36" height="36"/>
+      <text class="label memory-label" x="392" y="296">MEMORY</text>
+      <text class="caption muted-text" x="392" y="321">notes it keeps</text>
+      <path class="wire" d="M460 270V254"/>
+      <path class="wire" d="M598 170h34"/>
+      <rect class="dark" x="640" y="112" width="220" height="146" rx="18"/>
+      <text class="white" x="664" y="176">Model</text>
+      <text class="caption light" x="664" y="220">Tool or answer?</text>
+      <rect class="mint" x="1000" y="36" width="256" height="294" rx="18"/>
+      <text class="label" x="1022" y="70">TOOLS</text>
+      <text class="label muted-label" x="1022" y="104">LOOK</text>
+      <g class="fragment" data-fragment-index="0">
+        <rect class="hl" x="1014" y="114" width="228" height="36" rx="8"/>
+        <path class="wire" d="M868 150h124"/>
+        <text class="caption" x="930" y="136" text-anchor="middle">tool call</text>
+      </g>
+      <text class="mono" x="1030" y="139">grep</text>
+      <text class="mono" x="1030" y="181">read a file</text>
+      <text class="label orange" x="1022" y="226">SIDE EFFECTS</text>
+      <text class="mono" x="1030" y="262">edit a file</text>
+      <text class="mono" x="1030" y="304">go test</text>
+      <g class="fragment" data-fragment-index="1">
+        <path class="wire warm" d="M1128 30V16H460V68"/>
+        <text class="caption orange" x="800" y="52" text-anchor="middle">result added, then ask again</text>
+      </g>
+      <g class="fragment" data-fragment-index="2">
+        <path class="wire" d="M750 266v72"/>
+        <rect class="node" x="520" y="346" width="484" height="52" rx="14"/>
+        <text class="caption" x="544" y="380">Answer: “It reads one page of 20.”</text>
+        <path class="wire" d="M1010 372h24"/>
+        <rect class="dark" x="1040" y="346" width="242" height="52" rx="14"/>
+        <use class="ico on-dark" href="#check" x="1056" y="354" width="36" height="36"/>
+        <text class="caption white" x="1102" y="380">You check it</text>
+      </g>
+    </svg>
+  </div>
+  <footer>Claude Code, Cursor and Codex are all harnesses.</footer>
+  <aside class="notes">So what is an agent? A model in a loop, with tools and memory. And a harness? The program that runs the loop. It builds the context: instructions, the list of tools, notes from memory, and your request. [Advance] The model can answer, or ask for a tool. Tools are its hands. Some only look, like grep. Others have side effects: they edit files or run code. Here it asks to search for “limit”. [Advance] The result goes into the context, and the model is asked again. Each trip round is a turn. [Advance] When it has enough, it answers, and you check it. Memory carries notes from one session to the next. Notice where all the context comes from: tools and memory.</aside>
+</section>
+
+<section id="scoreboard" data-timing="28">
+  <header><p class="eyebrow">03 / What we care about</p><h2>What makes an agent’s work good?</h2></header>
+  <div class="stage score">
+    <div class="score-groups"><p class="tag">What matters most</p><p class="tag muted-tag">What explains the cost</p></div>
+    <div class="score-cards">
+      <div class="tile teal"><span class="rank">1</span><svg class="ico"><use href="#check"/></svg><h3>Right answer</h3><p>Nothing missing, nothing wrong.</p></div>
+      <div class="tile teal"><span class="rank">2</span><svg class="ico"><use href="#clock"/></svg><h3>Time to a right answer</h3><p>Including retries and review.</p></div>
+      <div class="tile"><span class="rank">3</span><svg class="ico"><use href="#stack"/></svg><h3>Tokens</h3><p>What you pay for. Grows every turn.</p><span class="growth" aria-hidden="true"><i style="--h:30%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:72%"></i><i style="--h:86%"></i><i style="--h:100%"></i></span></div>
+      <div class="tile"><span class="rank">4</span><svg class="ico"><use href="#loop"/></svg><h3>Steps</h3><p>Turns and tool calls.</p></div>
+    </div>
+    <p class="quote">A fast wrong answer isn’t fast.</p>
+  </div>
+  <footer>Every turn resends the whole conversation, so long sessions add up. Caching makes the repeats cheaper.</footer>
+  <aside class="notes">How do we judge the work? First: is it right, with nothing missing and nothing wrong? Second: how long until we have a right answer, including retries and review? A fast wrong answer isn’t fast. Then tokens, which is what you pay for. Every turn resends the whole conversation, so long sessions add up, though caching helps. And steps: turns and tool calls. Those two explain where the time and money went.</aside>
+</section>
+
+<section id="spire" data-timing="28">
+  <header><p class="eyebrow">04 / Our example: SPIRE</p><h2>SPIRE: a large, real Go project</h2></header>
+  <div class="stage spire">
+    <div class="intro">
+      <p><strong>SPIRE</strong> is an open-source Go project. It implements <strong>SPIFFE</strong>, a standard that lets software prove its identity.</p>
+      <div class="identity">
+        <span class="service"><svg class="ico"><use href="#terminal"/></svg>Checkout</span>
+        <span class="id-arrow"><code>spiffe://shop/checkout</code><svg class="ico dir"><use href="#arrow"/></svg></span>
+        <span class="service"><svg class="ico"><use href="#coin"/></svg>Payments</span>
+      </div>
+      <p class="muted">Payments can check that a request really came from checkout.</p>
+    </div>
+    <div class="size">
+      <div class="figures"><p><b>1,286</b>Go files</p><p><b>315,000</b>lines of Go</p></div>
+      <div class="size-bar"><span>SPIRE’s Go code</span><i></i><em>over 2 million tokens</em></div>
+      <div class="size-bar fits"><span>What Claude Haiku 4.5 can read at once</span><i></i><em>200,000 tokens</em></div>
+      <p class="so">So the agent has to search.</p>
+    </div>
+  </div>
+  <footer>SPIRE at commit <a href="https://github.com/spiffe/spire/tree/d10326659eb6d795d4f73b91e5ff4b56d57e4d72" target="_blank" rel="noopener">d1032665 ↗</a>, including tests. Tokens estimated at four characters each.</footer>
+  <aside class="notes">Let’s make that concrete. Our example is SPIRE, an open-source Go project that implements SPIFFE, a standard for software identity. For example, a payments service can check that a request really came from checkout. It has almost thirteen hundred Go files and over three hundred thousand lines: more than ten times what our model can read at once. So the agent can’t read everything. It has to search.</aside>
+</section>
+
+<section id="request" data-timing="30">
+  <header><p class="eyebrow">04 / Our example: SPIRE</p><h2>A one-line request became a 13-file change</h2></header>
+  <div class="stage request">
+    <div class="ask">
+      <div class="tile issue">
+        <a class="tag" href="https://github.com/spiffe/spire/issues/7099" target="_blank" rel="noopener">Issue #7099 · one operator ↗</a>
+        <div class="flow-bar"><span>Expiring every hour</span><b>5,000+</b><i></i></div>
+        <div class="flow-bar removed"><span>Removed every hour</span><b>~1,000</b><i></i></div>
+      </div>
+      <div class="prompt"><p class="tag">The request, in one line</p><p>“Let operators choose how many expired records SPIRE deletes at a time.”</p></div>
+    </div>
+    <div class="files">
+      <a class="tag" href="https://github.com/spiffe/spire/pull/7100/files" target="_blank" rel="noopener">What the agent has to work out · pull request #7100 ↗</a>
+      <div class="file-grid">
+        <div><h3><b>1</b> How does a setting reach the cleanup job?</h3><p><code>run.go</code><code>config.go</code><code>server.go</code><code>manager.go</code></p></div>
+        <div class="type-step"><h3><b>2</b> Which types implement the storage interface?</h3><p><code>datastore.go</code><code>sqlstore.go</code><code>wrapper.go</code><code>fakedatastore.go</code></p></div>
+        <div><h3><b>3</b> Which tests change?</h3><p><code>run_test.go</code><code>sqlstore_test.go</code><code>wrapper_test.go</code></p></div>
+        <div><h3><b>4</b> What do operators read?</h3><p><code>spire_server.md</code><code>server_full.conf</code></p></div>
+      </div>
+    </div>
+  </div>
+  <footer>We ask for the goal in one line. The agent breaks it into steps like these: 13 files in all.</footer>
+  <aside class="notes">Here’s a real request. One operator found five thousand records expiring every hour, while cleanup removed about a thousand. The limit was fixed in the code. The ask fits in one line: let operators choose it. It’s the export limit again. That’s how we usually prompt: one high-level goal, and the agent breaks it into steps. How does a setting reach the cleanup job? Which types implement the storage interface? Which tests and docs change? Thirteen files in all.</aside>
+</section>
+
+<section id="naive" data-timing="38">
+  <header><p class="eyebrow">05 / The simple approach</p><h2>The simple approach: clone it and search</h2></header>
+  <div class="stage naive">
+    <div class="ask-bar"><p class="tag">Step 2 of that change</p><strong>Which types implement the <code>DataStore</code> interface?</strong><span>49 methods</span></div>
+    <div class="runs">
+      <div class="run"><span>Run 1</span><div class="ticks" data-seq="rrbbbrrrrbrbbbrrbbbbrbbbbbbbbbrbrrbbrbbbbbbbbrrbbbbbbbbbbbbbr" role="img" aria-label="61 tool calls: 44 shell commands and 17 file reads"></div><p><b>61 calls</b> · 2 min 12 s · 28¢ <em class="good">6 of 6</em></p></div>
+      <div class="run"><span>Run 2</span><div class="ticks" data-seq="rbrbbrbrbrbrbbbrbrbrbbbbbbbbbrbrbbbbbbbbbbbbbbbbbbbbbbbrbbbbbbbrbbbbbbbbbbbbb" role="img" aria-label="77 tool calls: 64 shell commands and 13 file reads"></div><p><b>77 calls</b> · 5 min 29 s · 37¢ <em class="bad">5 of 6</em></p></div>
+      <p class="legend"><i class="t-b"></i>Shell command, such as <code>grep</code> <i class="t-r"></i>Read a file</p>
+    </div>
+    <div class="snippets">
+      <div><code>grep -r "func.*AppendBundle"</code><p>Search for one method’s name</p></div>
+      <div><code>for method in AppendBundle …</code><p>Check every method, type by type</p></div>
+      <div><code>Does embedding count?</code><p>Work out Go’s rules for itself</p></div>
+    </div>
+    <p class="suite fragment" data-fragment-index="0">All 13 SPIRE questions: <b>21 of 26</b> runs exactly right, about <b>18¢</b> and <b>a minute</b> per run.</p>
+  </div>
+  <footer>Claude Code with its usual tools · Claude Haiku 4.5 · each tick is one tool call</footer>
+  <aside class="notes">Take step two. The storage interface, DataStore, has forty-nine methods. Change one, and you need every type that implements it. So we asked Claude Code, with its usual tools: which types implement DataStore? Each tick is one tool call. It searched for a method name, read files, then wrote shell loops checking every method, type by type. Two minutes and twenty-eight cents to find all six. The second run took five and a half minutes and missed one. [Advance] Across thirteen questions like this, it was exactly right twenty-one times out of twenty-six. It usually gets there, slowly.</aside>
+</section>
+
+<section id="index" data-timing="20">
+  <header><p class="eyebrow">06 / Ways to improve it</p><h2>Indexes: do the work once, reuse it often</h2></header>
+  <div class="stage index">
+    <div class="lookups">
+      <div class="tile scan"><p class="tag">Without an index</p>
+        <div class="page" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><svg class="ico"><use href="#search"/></svg></div>
+        <p>Read every row, page or file.</p>
+      </div>
+      <div class="tile teal jump"><p class="tag">With an index</p>
+        <div class="lookup-rows">
+          <div class="lookup-table"><code>DataStore</code><svg class="ico dir"><use href="#arrow"/></svg><code>datastore.go:14</code></div>
+          <div class="lookup-table"><code>AppendBundle</code><svg class="ico dir"><use href="#arrow"/></svg><code>52 mentions</code></div>
+        </div>
+        <p>Look it up, then go straight there.</p>
+      </div>
+    </div>
+    <div class="index-kinds">
+      <p><svg class="ico"><use href="#db"/></svg><span><b>Database</b> customer ID → row</span></p>
+      <p><svg class="ico"><use href="#book"/></svg><span><b>Book</b> word → page</span></p>
+      <p><svg class="ico"><use href="#branch"/></svg><span><b>Code</b> function → where it’s used</span></p>
+    </div>
+  </div>
+  <footer>An index costs work up front, and it must be updated when things change.</footer>
+  <aside class="notes">How do we do better? When the same kind of question keeps coming up, we build an index. A database index jumps straight to a row. A book’s index takes you to the page. A code index takes you from a function to everywhere it’s used. Do the work once, reuse it.</aside>
+</section>
+
+<section id="sourcegraph" data-timing="28">
+  <header><p class="eyebrow">06 / Ways to improve it</p><h2>Why Sourcegraph is so powerful</h2></header>
+  <div class="stage sourcegraph">
+    <div class="sg-panel">
+      <img src="sourcegraph-wordmark.svg" alt="Sourcegraph">
+      <div class="sg-flow">
+        <div class="sg-col"><span>Repository</span><span>Repository</span><span>Repository</span><span>Repository</span></div>
+        <svg class="ico dir"><use href="#arrow"/></svg>
+        <div class="sg-hub"><svg class="ico"><use href="#stack"/></svg><b>One shared index</b></div>
+        <svg class="ico dir"><use href="#arrow"/></svg>
+        <div class="sg-col"><span><svg class="ico"><use href="#user"/></svg>People</span><span><svg class="ico"><use href="#terminal"/></svg>CI jobs</span><span><svg class="ico"><use href="#chip"/></svg>Agents</span></div>
+      </div>
+    </div>
+    <div class="sg-lists">
+      <div><p class="tag">Why it’s powerful</p>
+        <ul class="ticks-list"><li>One index of all your code</li><li>Search every repository in moments</li><li>Jump to definitions and references</li><li>Work done once, reused by everyone</li></ul>
+      </div>
+      <div><p class="tag warm-tag">What it costs</p>
+        <ul class="ticks-list warm"><li>A licence for private code</li><li>Hosting and indexing</li><li>Can’t see edits you haven’t pushed</li></ul>
+      </div>
+    </div>
+  </div>
+  <footer>We didn’t test Sourcegraph in these experiments.</footer>
+  <aside class="notes">Sourcegraph takes that idea to a whole organisation. It indexes all your repositories in one place. You can search everything in moments and jump to definitions and references. People, CI jobs and agents all reuse the same work, which pays off because code is read far more often than it changes. The costs: a licence for private code, hosting and indexing, and it can’t see edits you haven’t pushed. We didn’t test it here.</aside>
+</section>
+
+<section id="prototype" data-timing="24">
+  <header><p class="eyebrow">06 / Ways to improve it</p><h2>I tried building my own small index</h2></header>
+  <div class="stage prototype">
+    <div class="pipeline">
+      <div class="step"><svg class="ico"><use href="#file"/></svg><b>SPIRE’s code</b><span>787 Go files, without tests</span></div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="step"><svg class="ico"><use href="#stack"/></svg><b>8,122 pieces</b><span>One per top-level declaration</span></div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="step"><svg class="ico"><use href="#chip"/></svg><b>8,122 embeddings</b><span>Numbers that capture meaning</span></div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="step"><svg class="ico"><use href="#search"/></svg><b>Search by meaning</b><span>“delete expired records”</span></div>
+    </div>
+    <div class="verdicts">
+      <div class="tile warm"><p class="tag warm-tag">What I knew: the cost</p><h3>94 seconds and 2¢ to build</h3><p>And it needs rebuilding when the code changes.</p></div>
+      <div class="tile teal"><p class="tag">What I didn’t know: the impact</p><h3>Would the agent use it?</h3><p>Would it find the right code sooner, or at all?</p></div>
+    </div>
+    <p class="lesson">Cool in theory. <b>But was it worth it?</b> I had no way to tell.</p>
+  </div>
+  <footer>Search by meaning finds where to start. It can’t promise a complete list.</footer>
+  <aside class="notes">So I tried a poor man’s version. I split SPIRE into eight thousand pieces and turned each into an embedding: numbers that capture meaning. Search by meaning is good for finding where to start, but it can’t promise a complete list. It seemed cool in theory. I knew exactly what it cost. I had no idea what it was worth.</aside>
+</section>
+
+<section id="why-measure" data-timing="30">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>Why run experiments?</h2></header>
+  <div class="stage measure">
+    <svg class="diagram ring" viewBox="0 0 570 460" role="img" aria-labelledby="ring-title">
+      <title id="ring-title">An experiment: change one thing, keep the rest the same, measure what we care about, then keep it or drop it.</title>
+      <path class="wire" d="M398 113A170 170 0 0 1 440 177"/>
+      <path class="wire" d="M440 293A170 170 0 0 1 398 357"/>
+      <path class="wire" d="M162 357A170 170 0 0 1 120 293"/>
+      <path class="wire" d="M120 177A170 170 0 0 1 162 113"/>
+      <g text-anchor="middle">
+        <rect class="dark" x="170" y="20" width="220" height="90" rx="16"/><text class="caption white" x="280" y="58">Change</text><text class="caption white" x="280" y="90">one thing</text>
+        <rect class="node" x="338" y="190" width="220" height="90" rx="16"/><text class="caption" x="448" y="228">Keep the rest</text><text class="caption" x="448" y="260">the same</text>
+        <rect class="node" x="170" y="360" width="220" height="90" rx="16"/><text class="caption" x="280" y="398">Measure what</text><text class="caption" x="280" y="430">we care about</text>
+        <rect class="mint" x="2" y="190" width="220" height="90" rx="16"/><text class="caption" x="112" y="228">Keep it</text><text class="caption" x="112" y="260">or drop it</text>
+        <use class="ico" href="#flask" x="248" y="203" width="64" height="64"/>
+      </g>
+    </svg>
+    <div class="outcomes">
+      <p class="tag">A new tool might…</p>
+      <div class="outcome good fragment" data-fragment-index="0"><svg class="ico"><use href="#check"/></svg><div><h3>Help</h3><p>Better answers, sooner or cheaper.</p></div></div>
+      <div class="outcome fragment" data-fragment-index="1"><svg class="ico"><use href="#loop"/></svg><div><h3>Get used, but not pay off</h3><p>Same results, same bill.</p></div></div>
+      <div class="outcome bad fragment" data-fragment-index="2"><svg class="ico"><use href="#clock"/></svg><div><h3>Slow other work down</h3><p>Its description is sent on every turn.</p></div></div>
+      <p class="lesson">It shows the impact, not just the cost.</p>
+    </div>
+  </div>
+  <footer>Hard to design well, but it makes you focus on one small piece.</footer>
+  <aside class="notes">So I started designing experiments. Adding a tool doesn’t mean the agent uses it, or that it helps. [Advance] It might help. [Advance] It might get used and not pay off. [Advance] Or it might slow other work down. An experiment changes one thing, keeps the rest the same, and measures what we care about. That shows the impact, not just the cost. It’s hard to do well, but it made me focus on one small piece.</aside>
+</section>
+
+<section id="language-server" data-timing="30">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>Your editor already understands Go</h2></header>
+  <div class="stage lsp">
+    <div class="lsp-top">
+      <div class="editor"><p class="editor-label">Your editor · datastore.go</p><pre><code>type <mark>DataStore</mark> interface { … }</code></pre><p>Right-click → Go to Implementations</p></div>
+      <div class="lsp-arrows"><p>file and position</p><svg class="ico dir"><use href="#arrow"/></svg><svg class="ico dir back"><use href="#arrow"/></svg><p>files and lines</p></div>
+      <div class="tile teal"><p class="tag">Language server</p><h3><code>gopls</code></h3><p>Knows Go’s rules, like embedding.</p></div>
+    </div>
+    <div class="lsp-bottom">
+      <div class="editor"><p class="editor-label">pkg/server/bundle/datastore/wrapper.go</p><pre><code>type datastoreWrapper struct {
+    <mark>datastore.DataStore</mark>
+    bundleUpdated func()
+}</code></pre><p>Gets its methods by embedding.</p></div>
+      <div class="tile adapter"><p class="tag">One of our Go tools</p><code class="call">go_implementations("datastore.DataStore")</code>
+        <div class="adapter-flow"><span>name</span><svg class="ico dir"><use href="#arrow"/></svg><span>position</span><svg class="ico dir"><use href="#arrow"/></svg><span><code>gopls</code></span><svg class="ico dir"><use href="#arrow"/></svg><span>six types</span></div>
+      </div>
+    </div>
+  </div>
+  <footer>We connected it with MCP, a standard way to plug tools into an agent.</footer>
+  <aside class="notes">The piece I picked: type questions, like step two. For those, you need Go’s type checker, and your editor already has one. Right-click an interface, choose “Go to Implementations”, and your editor asks a language server: a program that understands your code. For Go, that’s gopls. It knows Go’s rules, like embedding: this wrapper gets its methods from a field, so a text search misses it. An agent only has a name, so we wrote small tools that find the position and ask gopls.</aside>
+</section>
+
+<section id="experiment" data-timing="32">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>What we tested</h2></header>
+  <div class="stage experiment">
+    <div class="moment">
+      <p class="tag">In real work, a type question comes up partway through a bigger change</p>
+      <div class="moment-steps">
+        <span class="goal">Choose the batch size</span>
+        <svg class="ico dir"><use href="#arrow"/></svg>
+        <span>1 · Setting</span>
+        <span class="now"><svg class="ico"><use href="#branch"/></svg>2 · Which types implement it?</span>
+        <span>3 · Tests</span>
+        <span>4 · Docs</span>
+      </div>
+    </div>
+    <div class="design">
+      <div class="tile"><p class="tag">13 questions, asked directly</p>
+        <ul class="counts"><li><b>6</b>Which types implement …?</li><li><b>5</b>Who calls …?</li></ul>
+        <p class="sub">Controls: grep or reading should be enough</p>
+        <ul class="counts control-qs"><li><b>1</b>Where is this error message?</li><li><b>1</b>Explain certificate rotation</li></ul>
+      </div>
+      <span class="times">×</span>
+      <div class="tile"><p class="tag">4 setups</p>
+        <ul class="setup-list"><li>Usual tools</li><li>+ official gopls server</li><li>+ our Go tools</li><li>+ Go tools and a hint</li></ul>
+      </div>
+      <span class="times">×</span>
+      <div class="tile total"><p class="tag">2 runs each</p><b>104</b><p>runs in all. For each:</p>
+        <ul><li>Exactly right?</li><li>How long?</li><li>What did it cost?</li></ul>
+      </div>
+    </div>
+  </div>
+  <footer>Same agent (Claude Code), model (Claude Haiku 4.5) and code (SPIRE). Only the tools change.</footer>
+  <aside class="notes">Here’s what we tested. In real work, a question like “which types implement this?” comes up partway through a bigger change. That’s when a type tool can help. So we asked thirteen questions like that directly: six about implementations, five about callers, and two controls where grep or reading should be enough. Four setups, two runs each: a hundred and four runs. Same agent, model and code. For each run: was it exactly right, how long did it take, and what did it cost?</aside>
+</section>
+
+<section id="same-question" data-timing="26">
+  <header><p class="eyebrow">08 / What we found</p><h2>Same agent, same question, plus our Go tools</h2></header>
+  <div class="stage same">
+    <p class="tag">Usual tools</p>
+    <div class="runs">
+      <div class="run"><span>Run 1</span><div class="ticks" data-seq="rrbbbrrrrbrbbbrrbbbbrbbbbbbbbbrbrrbbrbbbbbbbbrrbbbbbbbbbbbbbr" role="img" aria-label="61 tool calls"></div><p><b>61 calls</b> · 2 min 12 s · 28¢ <em class="good">6 of 6</em></p></div>
+      <div class="run"><span>Run 2</span><div class="ticks" data-seq="rbrbbrbrbrbrbbbrbrbrbbbbbbbbbrbrbbbbbbbbbbbbbbbbbbbbbbbrbbbbbbbrbbbbbbbbbbbbb" role="img" aria-label="77 tool calls"></div><p><b>77 calls</b> · 5 min 29 s · 37¢ <em class="bad">5 of 6</em></p></div>
+    </div>
+    <div class="fragment" data-fragment-index="0">
+      <p class="tag">Usual tools plus our Go tools</p>
+      <div class="runs">
+        <div class="run"><span>Run 1</span><div class="ticks" data-seq="grrrrrrrrrbrbbbbbbrbbbbbb" role="img" aria-label="25 tool calls, starting with the Go lookup"></div><p><b>25 calls</b> · 43 s · 5¢ <em class="good">6 of 6</em></p></div>
+        <div class="run"><span>Run 2</span><div class="ticks" data-seq="rrgrrrrrrrrbbbbbbbbbbbbbrrbbbbbbbbbr" role="img" aria-label="36 tool calls, including the Go lookup"></div><p><b>36 calls</b> · 48 s · 9¢ <em class="good">6 of 6</em></p></div>
+      </div>
+      <p class="first-call"><code>go_implementations("…/server/datastore.DataStore")</code><span>All six types in one call. Then it opened each file to check.</span></p>
+      <p class="legend"><i class="t-b"></i>Shell command <i class="t-r"></i>Read a file <i class="t-g"></i>Ask gopls</p>
+    </div>
+  </div>
+  <footer>We didn’t say which tool to use. The question mentioned embedded types.</footer>
+  <aside class="notes">First, the DataStore question again. Same agent, same model. The only change: our Go tools are on the menu, and we didn’t say to use them. [Advance] In the first run, its very first move was to ask gopls for the implementations. Then it opened each file to check. Twenty-five calls instead of sixty-one, under a minute, five cents, and all six found both times. One caveat: our question did mention embedded types.</aside>
+</section>
+
+<section id="thirteen" data-timing="42">
+  <header><p class="eyebrow">08 / What we found</p><h2>What happened across all 13 questions</h2></header>
+  <div class="stage thirteen">
+    <p class="key">Each cell: typical time per run, then how many runs were exactly right</p>
+    <div class="results">
+      <div class="r-head"><span>Question</span><span>Outcome</span><span>Usual tools</span><span>+ Go tools</span><span>+ Go tools + hint</span></div>
+      <div class="r-row"><p class="q"><b>Which types implement …?</b><small>6 questions</small></p><p class="out good">Helped</p>
+        <p class="cell"><b>107 s</b><em>10/12</em><i style="--w:100%"></i></p>
+        <p class="cell better"><b>36 s</b><em>11/12</em><i style="--w:33.6%"></i></p>
+        <p class="cell better"><b>27 s</b><em>12/12</em><i style="--w:25.2%"></i></p></div>
+      <div class="r-row"><p class="q"><b>Who calls …?</b><small>5 questions</small></p><p class="out good">Helped a little</p>
+        <p class="cell"><b>53 s</b><em>7/10</em><i style="--w:49.5%"></i></p>
+        <p class="cell"><b>50 s</b><em>8/10</em><i style="--w:46.7%"></i></p>
+        <p class="cell better"><b>35 s</b><em>7/10</em><i style="--w:32.7%"></i></p></div>
+      <div class="r-row"><p class="q"><b>Where is this error message?</b><small>control</small></p><p class="out">No change</p>
+        <p class="cell"><b>11 s</b><em>2/2</em><i style="--w:10.3%"></i></p>
+        <p class="cell"><b>12 s</b><em>2/2</em><i style="--w:11.2%"></i></p>
+        <p class="cell"><b>9 s</b><em>2/2</em><i style="--w:8.4%"></i></p></div>
+      <div class="r-row"><p class="q"><b>Explain certificate rotation</b><small>control</small></p><p class="out bad">Hint slowed it</p>
+        <p class="cell"><b>20 s</b><em>2/2</em><i style="--w:18.7%"></i></p>
+        <p class="cell"><b>17 s</b><em>2/2</em><i style="--w:15.9%"></i></p>
+        <p class="cell worse"><b>25 s</b><em>2/2</em><i style="--w:23.4%"></i></p></div>
+      <div class="r-total"><p class="q"><b>All 13 questions</b><small>right, and average cost per run</small></p><span></span>
+        <p class="cell"><b>21/26</b><em>17.6¢</em></p>
+        <p class="cell"><b>23/26</b><em>6.5¢</em></p>
+        <p class="cell"><b>23/26</b><em>5.2¢</em></p></div>
+    </div>
+  </div>
+  <footer>In real work, these questions come up partway through a bigger change. That’s when the tool kicks in.</footer>
+  <aside class="notes">Here are all thirteen. Each row is a kind of question, each column a setup. Which types implement an interface: our Go tools helped. Three to four times faster, and right more often. Who calls a function: a little faster with the hint, and cheaper, about as accurate. Finding an error message is a control: grep was already quick, so nothing changed. Explaining certificate rotation is the other control, and there the hint made it slower. Overall, twenty-one right answers became twenty-three, and the average cost per run fell from about eighteen cents to five. The right tool depends on the question.</aside>
+</section>
+
+<section id="costs" data-timing="30">
+  <header><p class="eyebrow">08 / What we found</p><h2>What tools cost, and what’s left to test</h2></header>
+  <div class="stage costs">
+    <div class="tile cost-list"><p class="tag warm-tag">What tools cost</p>
+      <div><svg class="ico"><use href="#clock"/></svg><p><b>Slows other work down:</b> every tool’s description is sent on every turn. Ours added about 700 tokens each time.</p></div>
+      <div><svg class="ico"><use href="#loop"/></svg><p><b>Used, but didn’t pay off:</b> the official gopls server was used in 23 of 26 runs. Same score, same 17.6¢ bill.</p></div>
+      <div><svg class="ico"><use href="#edit"/></svg><p><b>Upkeep:</b> someone has to build and maintain each tool.</p></div>
+    </div>
+    <div class="tile todo"><p class="tag">Still to test</p>
+      <ul><li>Run <code>gopls</code> from the shell, with a one-line hint</li><li>Make the change and pass the tests, not just find code</li><li>A shared index, like Sourcegraph</li><li>More tasks, repositories and runs</li></ul>
+    </div>
+  </div>
+  <footer>gopls MCP server v0.25.0, which had no way to find implementations.</footer>
+  <aside class="notes">Tools aren’t free. Every tool’s description is sent on every turn; ours added about seven hundred tokens each time. The official gopls server is the one that got used but didn’t pay off: used in most runs, same score, same bill. That version had no way to find implementations. And someone has to maintain every tool. Still to test: gopls from the shell with a one-line hint, making the change and passing the tests, a shared index like Sourcegraph, and more tasks and repositories.</aside>
+</section>
+
+<section id="next" data-timing="56">
+  <header><p class="eyebrow">09 / What’s next</p><h2>Next: learning from my own agent traces</h2></header>
+  <div class="stage next">
+    <svg class="diagram cycle" viewBox="0 0 700 470" role="img" aria-labelledby="cycle-title">
+      <title id="cycle-title">My sessions across projects produce traces. Analysing the traces shows which tools pay off and which corrections repeat. That leads to better tools in the harness, which changes the next sessions.</title>
+      <rect class="node" x="2" y="2" width="320" height="196" rx="18"/>
+      <use class="ico" href="#folders" x="26" y="26" width="44" height="44"/>
+      <text class="big" x="26" y="120">My sessions</text>
+      <text class="caption muted-text" x="26" y="160">across projects</text>
+      <g class="fragment" data-fragment-index="0">
+        <path class="wire" d="M330 100h40"/>
+        <rect class="node" x="378" y="2" width="320" height="196" rx="18"/>
+        <use class="ico" href="#trace" x="402" y="26" width="44" height="44"/>
+        <text class="big" x="402" y="114">Traces</text>
+        <text class="caption muted-text" x="402" y="150">Request · tools used</text>
+        <text class="caption muted-text" x="402" y="182">Corrections · review</text>
+      </g>
+      <g class="fragment" data-fragment-index="1">
+        <path class="wire" d="M538 206v54"/>
+        <rect class="mint" x="378" y="270" width="320" height="196" rx="18"/>
+        <use class="ico" href="#search" x="402" y="292" width="44" height="44"/>
+        <text class="big" x="402" y="382">Analysis</text>
+        <text class="caption" x="402" y="418">Which tools pay off?</text>
+        <text class="caption" x="402" y="450">Which fixes repeat?</text>
+      </g>
+      <g class="fragment" data-fragment-index="2">
+        <path class="wire" d="M370 368h-40"/>
+        <rect class="envelope" x="2" y="270" width="320" height="196" rx="18"/>
+        <use class="ico" href="#plug" x="26" y="292" width="44" height="44"/>
+        <text class="big" x="26" y="382">Better tools</text>
+        <text class="caption" x="26" y="418">in the harness</text>
+        <path class="wire" d="M162 262v-54"/>
+      </g>
+    </svg>
+    <div class="next-points">
+      <p><svg class="ico"><use href="#stack"/></svg><span>A treasure trove of <b>experimental data</b></span></p>
+      <p><svg class="ico"><use href="#db"/></svg><span>Let the data decide <b>what to index</b></span></p>
+      <p><svg class="ico"><use href="#key"/></svg><span><b>Sovereignty:</b> my data, my tools, my choice of model</span></p>
+      <p class="question">Which correction have you made twice this week?</p>
+    </div>
+  </div>
+  <footer>Kumbirai Tanekha <span>Thank you</span></footer>
+  <aside class="notes">So what’s next? I use agents across lots of projects. [Advance] Every session leaves a trace: what I asked, which tools the agent used, what I corrected, and what finally passed review. That’s a treasure trove of experimental data. [Advance] I’m instrumenting those traces to see which tools pay off and which corrections keep coming back. [Advance] Then I build the tools they point to, and measure again. I still think indexes are useful, but the data should decide what to index. One day agents may build their own, temporary or shared. And it’s about sovereignty: the traces stay mine, the tools are mine, and if good tools let a smaller model do good work, I get to choose the model, even one I run myself. A coding agent only knows what it can see, so give it the right tool for the job. [Look up.] Which correction have you made twice this week? [10:00 · Stop. For Q&amp;A: private details are removed from traces before any analysis.]</aside>
+</section>
+
+</div></div>
+<script src="vendor/reveal/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes.js"></script>
+<script>
+let elapsed = 0;
+const timecode = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+for (const slide of document.querySelectorAll(".slides > section[data-timing]")) {
+  const end = elapsed + Number(slide.dataset.timing);
+  slide.querySelector(".notes").prepend(`${timecode(elapsed)}–${timecode(end)}. `);
+  elapsed = end;
+}
+// One tick per recorded tool call: b = shell, r = read a file, g = gopls lookup.
+for (const strip of document.querySelectorAll(".ticks[data-seq]")) {
+  [...strip.dataset.seq].forEach((kind, i) => {
+    const tick = document.createElement("i");
+    tick.className = `t-${kind}`;
+    tick.style.setProperty("--i", i);
+    strip.append(tick);
+  });
+}
+Reveal.initialize({
+  hash: true, controls: false, slideNumber: "c/t", progress: true, center: false,
+  width: 1440, height: 810, margin: 0, transition: "none", backgroundTransition: "none",
+  pdfSeparateFragments: false, plugins: [RevealNotes]
+});
+</script>
+</body>
+</html>
