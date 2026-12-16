@@ -402,6 +402,10 @@ em.bad { color: var(--amber); }
 .next-points p { display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 14px; font-size: 28px; }
 .next-points svg.ico { width: 44px; height: 44px; }
 .next-points .question { display: block; margin-top: 8px; padding: 24px 26px; border-radius: 16px; background: var(--ink); color: var(--bright); font-size: 36px; font-weight: 700; line-height: 1.12; letter-spacing: -.02em; }
+.reveal .slides-link { display: grid; grid-template-columns: 125px 1fr; align-items: center; gap: 18px; color: var(--ink); text-decoration: none; }
+.slides-link img { box-sizing: content-box; width: 123px; height: 123px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.slides-link span { color: var(--teal); font: 600 19px var(--mono); }
+.slides-link b { display: block; margin-bottom: 6px; color: var(--ink); font: 700 27px var(--sans); }
 
 .reveal .progress { color: #008567; height: 4px; }
 .reveal .slide-number { font: 16px var(--mono); right: 18px; bottom: 13px; background: transparent; color: var(--muted); }
