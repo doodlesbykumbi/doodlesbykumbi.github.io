@@ -47,21 +47,22 @@
 </svg>
 <div class="reveal"><div class="slides">
 
-<section id="start" data-timing="12">
+<section id="start" data-timing="14">
   <header><p class="eyebrow">London Gophers / 16 December 2026</p><h1>The Right Tool for the Job</h1></header>
   <div class="stage hero">
     <div class="hero-text">
       <p class="hero-copy">A coding agent only knows <em>what it can see.</em></p>
       <p class="lead">Which tools help it see what the job needs, and what do they cost?</p>
+      <p class="speaker"><img src="gophers/pilot.svg" alt="A gopher in flying goggles and a scarf, flying a small red plane"><span><b>Kumbirai Tanekha</b>@doodlesbykumbi</span></p>
     </div>
     <img class="hero-art" src="agent-harness.jpg" alt="A model inside its harness, with a stack of context on one side and four tools on the other, joined in a loop">
     <img class="gopher" src="gophers/hello.svg" alt="">
   </div>
-  <footer>Kumbirai Tanekha <span>London Gophers · 16 December 2026</span></footer>
-  <aside class="notes">A coding agent only knows what it can see. Tonight: which tools help it see what the job needs, and what they cost.</aside>
+  <footer>Slides and notes: doodlesbykumbi.github.io/right-tool</footer>
+  <aside class="notes">Hi, I’m Kumbirai: the gopher in the plane. A coding agent only knows what it can see. Tonight: which tools help it see what the job needs, and what they cost.</aside>
 </section>
 
-<section id="why" data-timing="30">
+<section id="why" data-timing="27">
   <header><p class="eyebrow">London Gophers / Why this talk</p><h2>Why I care: capable agents are expensive</h2></header>
   <div class="stage why">
     <p class="premise"><img class="gopher" src="gophers/money.svg" alt=""><span>No agent today does everything well for next to nothing. They’ll get better and cheaper. Until then, we have to choose.</span></p>
@@ -77,10 +78,10 @@
     <p class="verdict fragment" data-fragment-index="0">Either way, it pays to find <b>the right tool for the job</b>.</p>
   </div>
   <footer>Agents can help with that too. They built the tools and ran the experiments in this talk.</footer>
-  <aside class="notes">Why do I care? No agent today does everything well for next to nothing. They’ll get better and cheaper, but until then, we choose. If money is no object, use the biggest model. It still searches your code one step at a time. You still wait. If money matters, a smaller model struggles even more without the right context. [Advance] Either way, it pays to find the right tool for the job. Agents helped: they built the tools and ran the experiments.</aside>
+  <aside class="notes">Why do I care? No agent today does everything well for next to nothing. They’ll get better and cheaper, but until then, we choose. If money is no object, use the biggest model. It still searches your code one step at a time. You still wait. If money matters, a smaller model struggles even more without the right context. [Advance] Either way, it pays to find the right tool for the job.</aside>
 </section>
 
-<section id="roadmap" data-timing="14">
+<section id="roadmap" data-timing="16">
   <header><p class="eyebrow">London Gophers / Today’s talk</p><h2>What we’ll cover</h2></header>
   <div class="stage">
     <ol class="roadmap-stops" role="list">
@@ -94,19 +95,20 @@
       <li><a href="#/same-question"><span class="stop-number">08</span><svg class="ico"><use href="#clock"/></svg><strong>What we found</strong></a></li>
       <li><a href="#/next"><span class="stop-number">09</span><svg class="ico"><use href="#flag"/></svg><strong>What’s next</strong></a></li>
     </ol>
+    <p class="tldr"><b>TL;DR</b><span>If your agent needs to know how Go code fits together, like who implements an interface, <strong>let it ask gopls</strong>, like your editor does.</span></p>
   </div>
   <footer>Nine stops · ten minutes</footer>
-  <aside class="notes">The plan: how we work with code, what an agent is, and what we care about. Then a real Go project, the simple approach, and better ones. Then how we measured, what we found, and what’s next.</aside>
+  <aside class="notes">Here’s the plan: nine stops, from how we work with code to what’s next. The short version: if your agent needs to know how Go code fits together, like who implements an interface, let it ask gopls, like your editor does.</aside>
 </section>
 
-<section id="two-jobs" data-timing="28">
+<section id="two-jobs" data-timing="30">
   <header><p class="eyebrow">01 / How we work with code</p><h2>Most coding work comes down to two jobs</h2></header>
   <div class="stage jobs">
     <svg class="diagram" viewBox="0 0 1284 214" role="img" aria-labelledby="jobs-title">
-      <title id="jobs-title">Job one is to understand the code: find it, then understand it. Job two is to build on it: change a little, then check it. Then repeat.</title>
-      <text class="label" x="2" y="20">JOB 1 · UNDERSTAND THE CODE</text>
+      <title id="jobs-title">Job one is to understand the code, by reading and searching: find it, then understand it. Job two is to build on it, by writing and checking: change a little, then check it. Then repeat.</title>
+      <text class="label" x="2" y="20">JOB 1 · UNDERSTAND IT: READ AND SEARCH</text>
       <path class="bracket" d="M2 38V31H618V38"/>
-      <text class="label orange" x="666" y="20">JOB 2 · BUILD ON IT, A LITTLE AT A TIME</text>
+      <text class="label orange" x="666" y="20">JOB 2 · BUILD ON IT: WRITE AND CHECK</text>
       <path class="bracket warm" d="M666 38V31H1282V38"/>
       <g text-anchor="middle">
         <rect class="node" x="2" y="46" width="284" height="108" rx="16"/><use class="ico" href="#search" x="124" y="58" width="40" height="40"/><text class="question" x="144" y="136">Find it</text>
@@ -127,8 +129,8 @@
       </div>
     </div>
   </div>
-  <footer>We ask for the goal. The work is many small loops.</footer>
-  <aside class="notes">Most work on existing code is two jobs. Understand it: find it, and see how it works. Then build on it, a little at a time: change, then check. Someone reports: “I exported fifty customers but got twenty.” The query fetches one page of twenty. Fetch every page, and check for fifty. [Advance] A bigger goal, like choosing how many to export, is many loops. We ask for the goal; the steps get worked out as we go.</aside>
+  <footer>Both jobs need the right tools. Tonight is mostly about the first: reading and searching.</footer>
+  <aside class="notes">Most work on existing code is two jobs. Understand it: read and search until you know how it works. Then build on it, a little at a time: write, then check. Someone reports: “I exported fifty customers but got twenty.” The query fetches one page of twenty. Fetch every page, and check for fifty. [Advance] A bigger goal, like choosing how many to export, is many loops. Both jobs need the right tools. Tonight is mostly about the first: reading and searching.</aside>
 </section>
 
 <section id="model" data-timing="18">
@@ -163,7 +165,7 @@
       <p><b>Harness</b> The program that runs the loop.</p>
     </div>
     <svg class="diagram" viewBox="0 0 1284 400" role="img" aria-labelledby="agent-title">
-      <title id="agent-title">You send a request. Inside the harness, the context holds instructions, the list of tools and your request, plus notes from memory. The model asks for a tool. Some tools only look, like grep or reading a file. Others have side effects, like editing a file or running tests. The harness runs the tool and adds the result to the context, then asks the model again. When the model has enough, it answers and you check it.</title>
+      <title id="agent-title">You send a request. Inside the harness, the context holds instructions, the list of tools and your request, plus notes from memory. The model asks for a tool. Some tools read and search, like grep or reading a file. Others have side effects, like editing a file or running tests. The harness runs the tool and adds the result to the context, then asks the model again. When the model has enough, it answers and you check it.</title>
       <rect class="node" x="2" y="70" width="222" height="138" rx="16"/>
       <use class="ico" href="#user" x="22" y="86" width="38" height="38"/>
       <text class="label" x="70" y="113">YOU</text>
@@ -190,7 +192,7 @@
       <text class="caption light" x="664" y="220">Tool or answer?</text>
       <rect class="mint" x="1000" y="36" width="256" height="294" rx="18"/>
       <text class="label" x="1022" y="70">TOOLS</text>
-      <text class="label muted-label" x="1022" y="104">LOOK</text>
+      <text class="label muted-label" x="1022" y="104">READ AND SEARCH</text>
       <g class="fragment" data-fragment-index="0">
         <rect class="hl" x="1014" y="114" width="228" height="36" rx="8"/>
         <path class="wire" d="M868 150h124"/>
@@ -217,10 +219,10 @@
     </svg>
   </div>
   <footer>Claude Code, Cursor and Codex are all harnesses.</footer>
-  <aside class="notes">What is an agent? A model in a loop, with tools and memory. And a harness? The program that runs the loop. It builds the context: instructions, the tools, your request and notes from memory. [Advance] The model can answer, or ask for a tool. Some tools only look, like grep. Others have side effects: editing files, running tests. Here it asks to search for “limit”. [Advance] The result goes into the context, and the model is asked again. Each trip round is a turn. [Advance] When it has enough, it answers, and you check it. Memory carries notes between sessions. Notice where all the context comes from: tools and memory.</aside>
+  <aside class="notes">What is an agent? A model in a loop, with tools and memory. And a harness? The program that runs the loop. It builds the context: instructions, the tools, your request and notes from memory. [Advance] The model can answer, or ask for a tool. Some tools read and search, like grep. Others have side effects: editing files, running tests. Here it asks to search for “limit”. [Advance] The result goes into the context, and the model is asked again. Each trip round is a turn. [Advance] When it has enough, it answers, and you check it. Memory carries notes between sessions. Notice where all the context comes from: tools and memory.</aside>
 </section>
 
-<section id="scoreboard" data-timing="26">
+<section id="scoreboard" data-timing="23">
   <header><p class="eyebrow">03 / What we care about</p><h2>What makes an agent’s work good?</h2></header>
   <div class="stage score">
     <div class="score-groups"><p class="tag">What matters most</p><p class="tag muted-tag">What explains the cost</p></div>
@@ -233,7 +235,7 @@
     <p class="quote">A fast wrong answer isn’t fast.</p>
   </div>
   <footer>Every turn resends the whole conversation, so long sessions add up. Caching makes the repeats cheaper.</footer>
-  <aside class="notes">How do we judge the work? First: is it right, with nothing missing and nothing wrong? Second: how long until we have a right answer, including retries and review? A fast wrong answer isn’t fast. Then tokens, which is what you pay for. Every turn resends the whole conversation, so long sessions add up. And steps: turns and tool calls. Those two explain where the time and money went.</aside>
+  <aside class="notes">How do we judge the work? First: is it right, with nothing missing and nothing wrong? Second: how long until we have a right answer, including retries and review? A fast wrong answer isn’t fast. Then tokens, which is what you pay for. Every turn resends the whole conversation, so long sessions add up. And steps: turns and tool calls.</aside>
 </section>
 
 <section id="spire" data-timing="24">
@@ -350,7 +352,7 @@
   <aside class="notes">Long before LLMs, people needed this. ctags indexed names in 1979, so vi could jump to a definition. At Bell Labs, cscope began as grep scripts: too slow on big projects, so it got a database, saved between sessions. Sound familiar? Agents are just the newest users.</aside>
 </section>
 
-<section id="sourcegraph" data-timing="24">
+<section id="sourcegraph" data-timing="20">
   <header><p class="eyebrow">06 / Ways to improve it</p><h2>Sourcegraph solves a hard problem</h2></header>
   <div class="stage sourcegraph">
     <div class="sg-panel">
@@ -377,7 +379,7 @@
     </div>
   </div>
   <footer>We didn’t test Sourcegraph in these experiments.</footer>
-  <aside class="notes">Sourcegraph solves the hard version: a whole organisation, with thousands of repositories in many languages, on different code hosts. It searches all of it, text and history. You can ask in plain English and get answers with sources, and jump to definitions and references across repositories. The costs: a licence, hosting and indexing, and it can’t see edits you haven’t pushed.</aside>
+  <aside class="notes">Sourcegraph solves the hard version: a whole organisation, with thousands of repositories in many languages, on different code hosts. It searches all of it, text and history. You can ask in plain English, or jump to definitions across repositories. The costs: a licence, hosting and indexing, and it can’t see edits you haven’t pushed.</aside>
 </section>
 
 <section id="big-tech" data-timing="20">
@@ -537,7 +539,7 @@
   <aside class="notes">In real work, “which types implement this?” comes up partway through a bigger change. We asked thirteen questions like that directly: six about implementations, five about callers, and two controls where grep or reading should be enough. Four setups. The last adds a hint, a short instruction: for structural Go questions, prefer the Go tools. Two runs each: a hundred and four runs. Was each one exactly right, how long did it take, and what did it cost?</aside>
 </section>
 
-<section id="same-question" data-timing="24">
+<section id="same-question" data-timing="31">
   <header><p class="eyebrow">08 / What we found</p><h2>Same agent, same question, plus our Go tools</h2></header>
   <div class="stage same">
     <p class="tag">Usual tools</p>
@@ -546,7 +548,7 @@
       <div class="run"><span>Run 2</span><div class="ticks" data-seq="rbrbbrbrbrbrbbbrbrbrbbbbbbbbbrbrbbbbbbbbbbbbbbbbbbbbbbbrbbbbbbbrbbbbbbbbbbbbb" role="img" aria-label="77 tool calls"></div><p><b>77 calls</b> · 5 min 29 s · 37¢ <em class="bad">5 of 6</em></p></div>
     </div>
     <div class="fragment" data-fragment-index="0">
-      <p class="tag">Usual tools plus our Go tools</p>
+      <p class="tag">Usual tools plus our Go tools · not told to use them</p>
       <div class="runs">
         <div class="run"><span>Run 1</span><div class="ticks" data-seq="grrrrrrrrrbrbbbbbbrbbbbbb" role="img" aria-label="25 tool calls, starting with the Go lookup"></div><p><b>25 calls</b> · 43 s · 5¢ <em class="good">6 of 6</em></p></div>
         <div class="run"><span>Run 2</span><div class="ticks" data-seq="rrgrrrrrrrrbbbbbbbbbbbbbrrbbbbbbbbbr" role="img" aria-label="36 tool calls, including the Go lookup"></div><p><b>36 calls</b> · 48 s · 9¢ <em class="good">6 of 6</em></p></div>
@@ -555,8 +557,8 @@
       <p class="legend"><i class="t-b"></i>Shell command <i class="t-r"></i>Read a file <i class="t-g"></i>Ask gopls</p>
     </div>
   </div>
-  <footer>We didn’t say which tool to use. The question mentioned embedded types.</footer>
-  <aside class="notes">The DataStore question again, same agent and model. The only change: our Go tools are on the menu, and we didn’t say to use them. [Advance] In the first run, its first move was to ask gopls. Then it opened each file to check. Twenty-five calls instead of sixty-one, under a minute, five cents, and all six, both times. One caveat: our question mentioned embedded types.</aside>
+  <footer>Caveat: the question asked for types that implement it “through embedding”. That may have nudged it to gopls.</footer>
+  <aside class="notes">The DataStore question again, same agent and model. The only change: our Go tools are on the menu, and nothing told it to use them. [Advance] In the first run, its first move was to ask gopls. Then it opened each file to check. Twenty-five calls instead of sixty-one, under a minute, five cents, and all six, both times. One caveat: the question asked for types that implement it through embedding. Searching for method names misses those, so that wording may have nudged it towards gopls.</aside>
 </section>
 
 <section id="thirteen" data-timing="35">
@@ -614,7 +616,7 @@
   <aside class="notes">Remember the choice at the start? We ran the same questions with a bigger model, Sonnet 5.5, once each. It needed far fewer steps, five tool calls instead of thirty-eight, so it cost less per question than the small model, even at twice the price per token. Our Go tools still helped: all thirteen right, at a third of the cost. It wasn’t faster, though.</aside>
 </section>
 
-<section id="costs" data-timing="23">
+<section id="costs" data-timing="22">
   <header><p class="eyebrow">08 / What we found</p><h2>What tools cost, and what’s left to test</h2></header>
   <div class="stage costs">
     <div class="tile cost-list"><p class="tag warm-tag">What tools cost</p>
@@ -623,14 +625,14 @@
       <div><svg class="ico"><use href="#edit"/></svg><p><b>Upkeep:</b> someone has to build and maintain each tool.</p></div>
     </div>
     <div class="tile todo"><p class="tag">Still to test</p>
-      <ul><li>Run <code>gopls</code> from the shell, with a short hint</li><li>Make the change and pass the tests, not just find code</li><li>A shared index, like Sourcegraph</li><li>More tasks, repositories and runs</li></ul>
+      <ul><li>Run <code>gopls</code> from the shell, with a short hint</li><li>The writing job too: make the change, pass the tests</li><li>A shared index, like Sourcegraph</li><li>More tasks, repositories and runs</li></ul>
     </div>
   </div>
   <footer>gopls MCP server v0.25.0, which had no way to find implementations.</footer>
-  <aside class="notes">Tools aren’t free. Every tool’s description is sent on every turn; ours added about seven hundred tokens each time. With Haiku, the official gopls server got used but didn’t pay off: same score, same bill. And someone has to maintain every tool. Still to test: gopls from the shell, making the change and passing the tests, and a shared index like Sourcegraph.</aside>
+  <aside class="notes">Tools aren’t free. Every tool’s description is sent on every turn; ours added about seven hundred tokens each time. With Haiku, the official gopls server got used but didn’t pay off: same score, same bill. And someone has to maintain every tool. Still to test: gopls from the shell, the writing job, and a shared index like Sourcegraph.</aside>
 </section>
 
-<section id="next" data-timing="37">
+<section id="next" data-timing="35">
   <header><p class="eyebrow">09 / What’s next</p><h2>Next: learning from my own agent traces</h2></header>
   <div class="stage next">
     <svg class="diagram cycle" viewBox="0 0 700 470" role="img" aria-labelledby="cycle-title">
@@ -672,7 +674,7 @@
     </div>
   </div>
   <footer>Private details are removed from traces before any analysis.</footer>
-  <aside class="notes">What’s next? I use agents across lots of projects. [Advance] Every session leaves a trace: what I asked, which tools it used, what I corrected. A treasure trove of experimental data. [Advance] I’m instrumenting those traces: which tools pay off, which corrections keep coming back. [Advance] Then I build the tools they point to, and measure again. Let the data decide what to index. And it’s about sovereignty: my traces, my tools, and if good tools make a smaller model good enough, I choose the model. A coding agent only knows what it can see, so give it the right tool for the job.</aside>
+  <aside class="notes">What’s next? I use agents across lots of projects. [Advance] Every session leaves a trace: what I asked, which tools it used, what I corrected. A treasure trove of experimental data. [Advance] I’m instrumenting those traces: which tools pay off, which corrections keep coming back. [Advance] Then I build the tools they point to, and measure again. And it’s about sovereignty: my traces, my tools, and if good tools make a smaller model good enough, I choose the model. A coding agent only knows what it can see, so give it the right tool for the job.</aside>
 </section>
 
 <section id="thanks" data-timing="4">
@@ -686,7 +688,7 @@
         <li><a href="https://www.linkedin.com/in/kumbirai-tanekha-50600329a/" target="_blank" rel="noopener"><span>LinkedIn</span>Kumbirai Tanekha</a></li>
         <li><a href="https://github.com/doodlesbykumbi" target="_blank" rel="noopener"><span>GitHub</span>doodlesbykumbi</a></li>
       </ul>
-      <img class="gopher" src="gophers/hello.svg" alt="">
+      <img class="gopher" src="gophers/pilot.svg" alt="">
     </div>
   </div>
   <footer>Kumbirai Tanekha <span class="credit">Gophers by Maria Letta (CC0), after the Go gopher by Renée French (CC BY 4.0)</span></footer>
