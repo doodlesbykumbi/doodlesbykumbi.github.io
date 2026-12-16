@@ -82,7 +82,7 @@
   <aside class="notes">Why do I care? No agent today does everything well for next to nothing. They’ll get better and cheaper, but until then, we choose. The biggest model still searches your code one step at a time, and can still miss things. A smaller model is cheaper per token, but it struggles even more without the right context. [Advance] Either way, it pays to find the right tool for the job.</aside>
 </section>
 
-<section id="roadmap" data-timing="16">
+<section id="roadmap" data-timing="14">
   <header><p class="eyebrow">London Gophers / Today’s talk</p><h2>What we’ll cover</h2></header>
   <div class="stage">
     <ol class="roadmap-stops" role="list">
@@ -332,7 +332,7 @@
   <aside class="notes">How do we do better? When the same question keeps coming up, we build an index. A book’s index takes you to the page. A code index takes you from a function to everywhere it’s used. Do the work once, reuse it.</aside>
 </section>
 
-<section id="history" data-timing="17">
+<section id="history" data-timing="14">
   <header><p class="eyebrow">06 / Ways to improve it</p><h2>Code search is older than LLMs</h2></header>
   <div class="stage history">
     <ol class="events" role="list">
@@ -505,29 +505,35 @@
   <aside class="notes">But an agent doesn’t have a cursor. It only has a name. The gopls command line needs a position, and by default it reloads the project every call: three to five seconds. MCP is the standard way to plug tools into an agent. The official gopls MCP server had no tool for implementations or the call hierarchy. So we wrote six lookups that take a name and ask a running gopls.</aside>
 </section>
 
-<section id="experiment" data-timing="28">
-  <header><p class="eyebrow">07 / Why and how we measure</p><h2>What we tested</h2></header>
+<section id="experiment" data-timing="33">
+  <header><p class="eyebrow">07 / Why and how we measure</p><h2>One experiment, start to finish</h2></header>
   <div class="stage experiment">
-    <div class="design">
-      <div class="tile"><p class="tag">13 questions, asked directly</p>
-        <ul class="counts"><li><b>6</b>Which types implement …?</li><li><b>5</b>Who calls …?</li></ul>
-        <p class="sub">Controls: grep or reading should be enough</p>
-        <ul class="counts control-qs"><li><b>1</b>Where is this error message?</li><li><b>1</b>Explain certificate rotation</li></ul>
+    <div class="steps">
+      <div class="tile"><h3><span class="step-number">1</span>Ask</h3>
+        <p class="said">List every type that implements <code>DataStore</code>, including through embedding</p>
+        <p class="sub">Same words for every setup</p>
       </div>
-      <span class="times">×</span>
-      <div class="tile"><p class="tag">4 setups</p>
-        <ul class="setup-list"><li>Usual tools: Bash and Read</li><li>+ official gopls server</li><li>+ our Go tools</li><li>+ Go tools and a hint</li></ul>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="tile"><h3><span class="step-number">2</span>Answer key</h3>
+        <p class="said">Go’s type checker, not gopls, says <b>6&nbsp;types</b></p>
+        <p class="sub">gopls agrees, once its results are filtered</p>
       </div>
-      <span class="times">×</span>
-      <div class="tile total"><p class="tag">2 runs each</p><b>104</b><p>runs in all. For each:</p>
-        <ul><li>Exactly right?</li><li>How long?</li><li>What did it cost?</li></ul>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="tile"><h3><span class="step-number">3</span>Run</h3>
+        <p class="said">A fresh Claude Code session with Haiku 4.5, once per setup:</p>
+        <ul class="setup-list"><li>Bash and Read</li><li>+ official gopls server</li><li>+ our Go tools</li><li>+ Go tools and a short hint</li></ul>
+      </div>
+      <svg class="ico dir"><use href="#arrow"/></svg>
+      <div class="tile teal"><h3><span class="step-number">4</span>Score</h3>
+        <p class="said">A script, not a person or an LLM</p>
+        <p class="said"><b>Exactly right:</b> all 6, nothing extra</p>
+        <p class="sub">Plus the time and cost of every run</p>
       </div>
     </div>
-    <p class="hint-def"><b>The hint</b><span>“For structural Go questions (who implements an interface, who calls a function, where a symbol is used), prefer the go_* tools: they are type-checked and exhaustive, unlike text search. Use grep/read_file for text and to inspect code.”</span></p>
-    <p class="scope">Same harness (Claude Code), model (Haiku 4.5) and code (SPIRE) every time: one repository, one model family.</p>
+    <p class="repeat"><b>Then repeat</b><span>13 questions × 4 setups × 2 runs = <strong>104 runs</strong>. Only the setup changes.</span></p>
   </div>
-  <footer>Only the tools change, plus a two-sentence hint in the last setup.</footer>
-  <aside class="notes">We asked thirteen questions like step two, directly: six about implementations, five about callers, and two controls where grep or reading should be enough. Four setups. The usual tools are just Bash and Read. The last setup adds a two-sentence hint: for structural Go questions, prefer the Go tools. Two runs each: a hundred and four runs. Was each one exactly right, how long did it take, and what did it cost?</aside>
+  <footer>11 questions about structure, 2 controls · one repository, one model family · costs as reported by Claude Code</footer>
+  <aside class="notes">One experiment, start to finish. We ask the DataStore question, in the same words every time. The answer key comes from Go’s type checker, not gopls: six types. A fresh Claude Code session with Haiku answers once per setup: Bash and Read on their own, or with the official gopls server, our Go tools, or our tools plus a short hint to prefer them for structural questions. A script scores it: exactly right means all six, nothing extra. Then repeat: thirteen questions, twice each.</aside>
 </section>
 
 <section id="same-question" data-timing="31">
@@ -555,48 +561,51 @@
 <section id="thirteen" data-timing="36">
   <header><p class="eyebrow">08 / What we found</p><h2>What happened across all 13 questions</h2></header>
   <div class="stage thirteen">
-    <p class="key">Each cell: typical time per run, then how many runs were exactly right</p>
     <div class="results">
-      <div class="r-head"><span>Question</span><span>Outcome</span><span>Usual tools</span><span>+ Go tools</span><span>+ Go tools + hint</span></div>
+      <div class="r-head"><span>Typical time per run</span><span>Outcome</span><span>Usual tools</span><span>+ Go tools</span><span>+ Go tools + hint</span></div>
       <div class="r-row"><p class="q"><b>Which types implement …?</b><small>6 questions</small></p><p class="out good">Helped</p>
-        <p class="cell"><b>107 s</b><em>10/12</em><i style="--w:100%"></i></p>
-        <p class="cell better"><b>36 s</b><em>11/12</em><i style="--w:33.6%"></i></p>
-        <p class="cell better"><b>27 s</b><em>12/12</em><i style="--w:25.2%"></i></p></div>
+        <p class="cell"><b>107 s</b><i style="--w:100%"></i></p>
+        <p class="cell better"><b>36 s</b><i style="--w:33.6%"></i></p>
+        <p class="cell better"><b>27 s</b><i style="--w:25.2%"></i></p></div>
       <div class="r-row"><p class="q"><b>Who calls …?</b><small>5 questions</small></p><p class="out good">Helped a little</p>
-        <p class="cell"><b>53 s</b><em>7/10</em><i style="--w:49.5%"></i></p>
-        <p class="cell"><b>50 s</b><em>8/10</em><i style="--w:46.7%"></i></p>
-        <p class="cell better"><b>35 s</b><em>7/10</em><i style="--w:32.7%"></i></p></div>
+        <p class="cell"><b>53 s</b><i style="--w:49.5%"></i></p>
+        <p class="cell"><b>50 s</b><i style="--w:46.7%"></i></p>
+        <p class="cell better"><b>35 s</b><i style="--w:32.7%"></i></p></div>
       <div class="r-row"><p class="q"><b>Where is this error message?</b><small>control</small></p><p class="out">No change</p>
-        <p class="cell"><b>11 s</b><em>2/2</em><i style="--w:10.3%"></i></p>
-        <p class="cell"><b>12 s</b><em>2/2</em><i style="--w:11.2%"></i></p>
-        <p class="cell"><b>9 s</b><em>2/2</em><i style="--w:8.4%"></i></p></div>
+        <p class="cell"><b>11 s</b><i style="--w:10.3%"></i></p>
+        <p class="cell"><b>12 s</b><i style="--w:11.2%"></i></p>
+        <p class="cell"><b>9 s</b><i style="--w:8.4%"></i></p></div>
       <div class="r-row"><p class="q"><b>Explain certificate rotation</b><small>control</small></p><p class="out bad">Slower with hint</p>
-        <p class="cell"><b>20 s</b><em>2/2</em><i style="--w:18.7%"></i></p>
-        <p class="cell"><b>17 s</b><em>2/2</em><i style="--w:15.9%"></i></p>
-        <p class="cell worse"><b>25 s</b><em>2/2</em><i style="--w:23.4%"></i></p></div>
-      <div class="r-total"><p class="q"><b>All 13 questions</b><small>right, and average cost per run</small></p><span></span>
-        <p class="cell"><b>21/26</b><em>17.6¢</em></p>
-        <p class="cell"><b>23/26</b><em>6.5¢</em></p>
-        <p class="cell"><b>23/26</b><em>5.2¢</em></p></div>
+        <p class="cell"><b>20 s</b><i style="--w:18.7%"></i></p>
+        <p class="cell"><b>17 s</b><i style="--w:15.9%"></i></p>
+        <p class="cell worse"><b>25 s</b><i style="--w:23.4%"></i></p></div>
+      <div class="r-total"><p class="q"><b>Exactly right</b><small>all 13 questions</small></p>
+        <p class="cell"><b>81%</b></p>
+        <p class="cell"><b>88%</b></p>
+        <p class="cell"><b>88%</b></p></div>
+      <div class="r-total"><p class="q"><b>Average cost per run</b><small>wrong answers included</small></p>
+        <p class="cell"><b>17.6¢</b></p>
+        <p class="cell"><b>6.5¢</b></p>
+        <p class="cell"><b>5.2¢</b></p></div>
     </div>
     <p class="verdict">With the hint: <b>cheaper every time.</b> The accuracy gap is small enough to be chance.</p>
   </div>
-  <footer>Official gopls server: 21 of 26 right, 17.6¢, the same as the usual tools.</footer>
-  <aside class="notes">Which types implement an interface: three to four times faster with our Go tools. Who calls a function: a little faster with the hint, and cheaper. Finding an error message: grep was already quick. Explaining certificate rotation: a bit slower with the hint. Overall, on a set that’s mostly type questions, twenty-one right became twenty-three. That gap is small enough to be chance. The saving isn’t: with the hint, it was cheaper every time, from about eighteen cents a run to five. The right tool depends on the question.</aside>
+  <footer>Official gopls server: 81% right, 17.6¢, the same as the usual tools.</footer>
+  <aside class="notes">Which types implement an interface: three to four times faster with our Go tools. Who calls a function: a little faster with the hint, and cheaper. Finding an error message: grep was already quick. Explaining certificate rotation: a bit slower with the hint. Overall, on a set that’s mostly type questions, eighty-one percent right became eighty-eight. That gap is small enough to be chance. The saving isn’t: with the hint, it was cheaper every time, from about eighteen cents a run to five. The right tool depends on the question.</aside>
 </section>
 
 <section id="bigger-model" data-timing="27">
   <header><p class="eyebrow">08 / What we found</p><h2>What about a bigger model?</h2></header>
   <div class="stage bigger">
     <div class="model-bars">
-      <p class="key">Average cost per run, and how many runs were exactly right</p>
+      <p class="key">Average cost per run, and the share of runs exactly right</p>
       <div class="mb-group"><p class="tag muted-tag">Claude Haiku 4.5 · smaller, older · 2 runs per question</p>
-        <p class="mb"><span>Usual tools</span><span class="mb-bar"><i style="--f:1"></i><b>17.6¢</b><em>21 of 26 right</em></span></p>
-        <p class="mb ours"><span>+ Go tools and hint</span><span class="mb-bar"><i style="--f:.295"></i><b>5.2¢</b><em>23 of 26 right</em></span></p>
+        <p class="mb"><span>Usual tools</span><span class="mb-bar"><i style="--f:1"></i><b>17.6¢</b><em>81% right</em></span></p>
+        <p class="mb ours"><span>+ Go tools and hint</span><span class="mb-bar"><i style="--f:.295"></i><b>5.2¢</b><em>88% right</em></span></p>
       </div>
       <div class="mb-group"><p class="tag">Claude Sonnet 5.5 · bigger, newer · 1 run per question</p>
-        <p class="mb"><span>Usual tools</span><span class="mb-bar"><i style="--f:.165"></i><b>2.9¢</b><em>10 of 13 right</em></span></p>
-        <p class="mb ours"><span>+ Go tools and hint</span><span class="mb-bar"><i style="--f:.057"></i><b>1.0¢</b><em>13 of 13 right</em></span></p>
+        <p class="mb"><span>Usual tools</span><span class="mb-bar"><i style="--f:.165"></i><b>2.9¢</b><em>77% right</em></span></p>
+        <p class="mb ours"><span>+ Go tools and hint</span><span class="mb-bar"><i style="--f:.057"></i><b>1.0¢</b><em>100% right</em></span></p>
       </div>
     </div>
     <div class="takeaways">
@@ -604,7 +613,7 @@
       <div class="tile teal"><h3>Our Go tools: a third of the cost</h3><p>1 tool call instead of 5. Not faster: 23 s, then 26 s.</p></div>
     </div>
   </div>
-  <footer>Same 13 questions in Claude Code. With Sonnet, the official gopls server setup also got 13 of 13, without calling gopls.</footer>
+  <footer>Same 13 questions in Claude Code. With Sonnet, the official gopls server setup also got 100% right, without calling gopls.</footer>
   <aside class="notes">Remember the choice at the start? Per question, the bigger model was cheaper: twice the price per token, but far fewer steps, five tool calls instead of thirty-eight. Our Go tools cut its cost to a third. The accuracy wasn’t down to them: with the official server, it also got all thirteen, without calling gopls. And our Go tools didn’t make it faster. Either way, the right tool paid off.</aside>
 </section>
 
