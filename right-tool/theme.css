@@ -109,14 +109,14 @@ svg.ico.dir { width: 42px; height: 32px; place-self: center; }
 /* 1 · Title */
 .hero { grid-template-columns: minmax(0, 1fr) 640px; gap: 44px; }
 .hero-text { display: flex; flex-direction: column; justify-content: center; gap: 28px; }
-.reveal .hero-copy { font-size: 64px; font-weight: 720; line-height: 1.04; letter-spacing: -.045em; }
+.reveal .hero-copy { font-size: 64px; font-weight: 720; line-height: 1.04; letter-spacing: -.045em; text-wrap: balance; }
 .hero-copy em { font-style: normal; color: var(--teal); }
 .reveal .lead { font-size: 33px; line-height: 1.25; color: var(--muted); }
 .hero-art { display: block; width: 640px; height: 480px; border-radius: 18px; mix-blend-mode: multiply; }
 .hero { position: relative; }
-.hero .gopher { position: absolute; left: 556px; bottom: 20px; width: 150px; height: auto; }
-.speaker { display: grid; grid-template-columns: 240px 1fr; align-items: center; gap: 20px; }
-.speaker img { display: block; width: 240px; height: auto; }
+.hero .gopher { position: absolute; left: 468px; bottom: 6px; width: 270px; height: auto; }
+.speaker { display: grid; grid-template-columns: 138px 1fr; align-items: center; gap: 22px; }
+.speaker img { display: block; box-sizing: border-box; width: 138px; height: 138px; border: 4px solid var(--surface); border-radius: 50%; box-shadow: 0 0 0 2px var(--teal); object-fit: cover; }
 .speaker span { display: grid; gap: 6px; color: var(--teal); font: 600 21px var(--mono); }
 .speaker b { color: var(--ink); font: 700 30px var(--sans); letter-spacing: -.02em; }
 
@@ -324,7 +324,7 @@ em.bad { color: var(--amber); }
 /* 14 · Big tech */
 .bigtech { gap: 28px; }
 .giants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.giants svg.ico { width: 48px; height: 48px; }
+.giants .logo { display: block; width: auto; height: 52px; }
 .giants .tag { margin-top: 16px; }
 .giants h3 { margin-top: 6px; font-size: 40px; }
 .reveal .giants .tile p:not(.tag) { margin-top: 14px; color: var(--ink); font-size: 26px; line-height: 1.3; }
